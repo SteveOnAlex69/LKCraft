@@ -6,14 +6,17 @@
 #include <vector>
 
 struct Mesh{
-    unsigned int VBO, VAO, EBO;
+    unsigned int VAO, EBO;
+    std::vector<unsigned int> VBO;
     unsigned int mesh_size;
+    unsigned int mesh_vertices_cnt;
     
     Mesh();
-    Mesh(std::vector<float> vertices, std::vector<unsigned int> order);
+    Mesh(std::vector<unsigned int> order);
+    void add_vbo(std::vector<float> vbo);
 
 private:
-    void init_mesh(std::vector<float> vertices, std::vector<unsigned int> order);
+    void init_mesh(std::vector<unsigned int> order);
 };
 
 

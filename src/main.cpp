@@ -23,7 +23,8 @@ int main()
     unsigned shader = SetupShader::setup(app_data);
     if (shader == 0) return -1;
     app_data.defaultShader = shader;
-
+    
+    glEnable(GL_DEPTH_TEST);
     GameLogic::start_game(app_data);
 
     clock_t last_frame = clock();
@@ -32,9 +33,7 @@ int main()
         unsigned int delta = cur_frame - last_frame;
         last_frame = cur_frame;
 
-        
         GameLogic::each_frame(app_data, delta);
-
 
         glfwSwapBuffers(app_data.window);
         glfwPollEvents();    

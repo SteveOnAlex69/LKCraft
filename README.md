@@ -6,8 +6,11 @@ Done:
 - Draw a triangle on the screen.
 - Draw 2 triangles on the screen.
 - Refactor the code so that it isn't offensive.
-
-Haven't done:
 - Configure a vertex shader that transform vertices.
 - Configure a fragment shader that determine color.
-- Making a cube.
+- Making a cube. (gay cube haha)
+
+To do next:
+- Rendering texture.
+- Making a super flat world.
+- Basic optimizations things.
