@@ -33,7 +33,9 @@ FetchContent_MakeAvailable(glfw)
 
 add_library(glad STATIC third_party/glad/src/gl.c)
 add_library(glad::glad ALIAS glad)
-target_include_directories(glad SYSTEM PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/third_party/glad/include")
+target_include_directories(glad SYSTEM PUBLIC 
+	"${CMAKE_CURRENT_SOURCE_DIR}/third_party/glad/include"
+	"${CMAKE_CURRENT_SOURCE_DIR}/third_party/")
 set_target_properties(glad PROPERTIES
     C_STANDARD 99
     C_STANDARD_REQUIRED YES
@@ -53,7 +55,11 @@ target_include_directories(voxel PRIVATE
 target_compile_features(voxel PRIVATE cxx_std_20)
 set_target_properties(voxel PROPERTIES CXX_EXTENSIONS NO)
 target_compile_options(voxel PRIVATE /W4 /permissive- /Zc:__cplusplus /utf-8)
-target_compile_definitions(voxel PRIVATE GLFW_INCLUDE_NONE WIN32_LEAN_AND_MEAN NOMINMAX)
+target_compile_definitions(voxel PRIVATE 
+    GLFW_INCLUDE_NONE 
+    WIN32_LEAN_AND_MEAN 
+    NOMINMAX
+    PROJECT_DIR="${CMAKE_SOURCE_DIR}")
 target_link_libraries(voxel PRIVATE glfw glad::glad)
 
 set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT voxel)

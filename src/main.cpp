@@ -9,6 +9,7 @@
 #include "global/app.hpp"
 #include "global/setup_glfw.hpp"
 #include "global/setup_shader.hpp"
+#include "global/setup_texture.hpp"
 #include "mesh/mesh.hpp"
 
 #include <cassert>
@@ -23,6 +24,9 @@ int main()
     unsigned shader = SetupShader::setup(app_data);
     if (shader == 0) return -1;
     app_data.defaultShader = shader;
+
+    unsigned atlas = SetupTexture::setup(app_data);
+    app_data.atlas = atlas;
     
     glEnable(GL_DEPTH_TEST);
     GameLogic::start_game(app_data);

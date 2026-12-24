@@ -9,8 +9,9 @@ Done:
 - Configure a vertex shader that transform vertices.
 - Configure a fragment shader that determine color.
 - Making a cube. (gay cube haha)
+- Rendering texture.
 
 To do next:
-- Rendering texture.
+- Refactor the code.
 - Making a super flat world.
 - Basic optimizations things.

@@ -19,6 +19,10 @@ void MeshDrawer::draw(App& app_data, Mesh mesh, std::vector<
     }
 
     glBindVertexArray(mesh.VAO);
+
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_2D, app_data.atlas);
+
     glDrawElements(GL_TRIANGLES, mesh.mesh_size, GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }

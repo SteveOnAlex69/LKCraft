@@ -2,6 +2,7 @@
 #include "mesh/mesh.hpp"
 #include "global/mesh_draw.hpp"
 
+
 #include <iostream>
 #include <vector>
 #include <array>
@@ -15,43 +16,43 @@ std::array<float, 5> player_pos;
 
 void GameLogic::start_game(App &app_data){
     player_pos = {{0, 0, 0, 0, 0}};
-    std::vector<float> vertices;
-    std::vector<float> color;
+    std::vector<float> sample_vertices;
     auto GETBIT = [](int x, int j){
         return (x >> j) & 1;
     };
     for(int mask = 0; mask < 8; ++mask) {
-        if (GETBIT(mask, 0)) vertices.push_back(0.5f);
-        else vertices.push_back(-0.5f);
-        if (GETBIT(mask, 1)) vertices.push_back(-0.5f);
-        else vertices.push_back(-1.5f);
-        if (GETBIT(mask, 2)) vertices.push_back(4.5f);
-        else vertices.push_back(5.5f);
-
-        if (GETBIT(mask, 0)) color.push_back(0.6f);
-        else color.push_back(0.2f);
-        if (GETBIT(mask, 1)) color.push_back(0.6f);
-        else color.push_back(0.2f);
-        if (GETBIT(mask, 2)) color.push_back(0.6f);
-        else color.push_back(0.2f);
+        if (GETBIT(mask, 0)) sample_vertices.push_back(0.0f);
+        else sample_vertices.push_back(-1.0f);
+        if (GETBIT(mask, 1)) sample_vertices.push_back(0.0f);
+        else sample_vertices.push_back(-1.0f);
+        if (GETBIT(mask, 2)) sample_vertices.push_back(5.0f);
+        else sample_vertices.push_back(4.0f);
     }
-
+    std::vector<float> vertices;
+    std::vector<float> color;
     std::vector<unsigned int> order;
 
-    for(int i = 0; i < 3; ++i) {
-        std::vector<unsigned int> v1, v2;
+    for(int i = 0; i < 3; ++i) 
+    for(int x = 0; x <= 1; ++x){
+        std::vector<unsigned int> v1;
         for(int mask = 0; mask < 8; ++mask) {
-            if (GETBIT(mask, i)) v2.push_back(mask);
-            else v1.push_back(mask);
+            if (GETBIT(mask, i) == x) v1.push_back(mask);
         }
 
         for(int j = 0; j <= 1; ++j) for(int k = 0; k < 3; ++k){
-            order.push_back(v1[j + k]);
-        }
-        for(int j = 0; j <= 1; ++j) for(int k = 0; k < 3; ++k){
-            order.push_back(v2[j + k]);
+            int idx = j + k;
+            for(int t = 0; t < 3; ++t) {
+                vertices.push_back(sample_vertices[v1[idx] * 3 + t]);
+            }
+            std::pair<float, float> cur_color = app_data.get_UV(0, idx);
+            color.push_back(cur_color.first);
+            color.push_back(cur_color.second);
+            color.push_back(0);
         }
     }
+
+    for(int i = 0; i < (int) vertices.size() / 3; ++i) 
+        order.push_back(i);
     
     my_mesh = Mesh(order);
     my_mesh.add_vbo(vertices);
