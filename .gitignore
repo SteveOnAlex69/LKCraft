@@ -1,0 +1,11 @@
+build/
+out/
+.tools/
+CMakeUserPresets.json
+compile_commands.json
+.vs/
+.vscode/
+*.user
+*.suo
+*.exe
+HANDOFF.md
