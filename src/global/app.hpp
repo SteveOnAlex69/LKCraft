@@ -5,6 +5,8 @@
 #include <GLFW/glfw3.h>
 #include <utility>
 
+#include <iostream>
+
 struct App{
     const unsigned int WIDTH = 1200;
     const unsigned int HEIGHT = 800;
@@ -12,7 +14,7 @@ struct App{
     unsigned int defaultShader;
 
     const unsigned int ATLAS_HEIGHT = 1;
-    const unsigned int ATLAS_WIDTH = 4;
+    const unsigned int ATLAS_WIDTH = 5;
     const unsigned int TEXTURE_SIZE = 16;
     unsigned int atlas;
 
@@ -23,8 +25,8 @@ struct App{
     }
 
     std::pair<float, float> get_UV(int texture, int corner){
-        int dx = texture / ATLAS_WIDTH;
-        int dy = texture % ATLAS_HEIGHT;
+        int dx = texture % ATLAS_WIDTH;
+        int dy = texture / ATLAS_WIDTH;
         
         dx *= TEXTURE_SIZE; dy *= TEXTURE_SIZE;
         if (corner % 2 == 1) dx += TEXTURE_SIZE;

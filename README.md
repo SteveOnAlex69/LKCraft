@@ -11,9 +11,9 @@ Done:
 - Making a cube. (gay cube haha)
 - Rendering texture.
 - Make basic lighting.
+- Render many types of block.
 
 To do next:
-- Render many types of block.
 - Refactor the code (IP)
 - Making a super flat world.
 - Basic optimizations things.

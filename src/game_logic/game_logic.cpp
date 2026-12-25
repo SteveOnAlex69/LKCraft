@@ -18,14 +18,12 @@ const float SENSITIVITY = 0.005;
 PlayerData player;
 
 void GameLogic::start_game(App &app_data){
-    for(int i = 0; i < 6; ++i) 
-        std::cout << DrawingCube::get_face_lighting(0, 0, 0, (Face)i) << " ";
-    std::cout << "\n";
     player = PlayerData{0, 0, 0, 0, 0};
 
     std::vector<float> vertices, color;
+    for(int b = 0; b <= 3; ++b) 
     for(int f = 0; f < 6; ++f){
-        std::vector<float> cur = DrawingCube::draw_face(app_data, 0, 0, 4, (Face)f);
+        std::vector<float> cur = DrawingCube::draw_face(app_data, b * 4, 0, 4, (Block)b, (Face)f);
         for(int i = 0; i < cur.size(); i += 6){
             for(int j = 0; j < 3; ++j) 
                 vertices.push_back(cur[i + j]);

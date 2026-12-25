@@ -7,9 +7,7 @@
 
 #include "game_logic/game_logic.hpp"
 #include "global/app.hpp"
-#include "global/setup_glfw.hpp"
-#include "global/setup_shader.hpp"
-#include "global/setup_texture.hpp"
+#include "global/setup/setup.hpp"
 #include "mesh/mesh.hpp"
 
 #include <cassert>

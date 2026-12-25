@@ -50,8 +50,11 @@ unsigned int create_fragment_shader(App &app_data){
         "uniform sampler2D atlas;\n"
         "void main()\n"
         "{\n"
-        "    vec2 vUV2 = vec2(vUV.x, vUV.y);\n"
-        "    FragColor = texture(atlas, vUV2) * vUV.z;\n"
+        "   vec2 vUV2 = vec2(vUV.x, vUV.y);\n"
+        "   vec4 fc = texture(atlas, vUV2);"
+        "   if (fc.a < 0.1)"
+        "       discard;"
+        "   FragColor = vec4(fc.x * vUV.z, fc.y * vUV.z, fc.z * vUV.z, fc.w);\n"
         "}\0"
     ;
     unsigned int fragmentShader;

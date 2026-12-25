@@ -3,7 +3,7 @@
 
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
-#include "app.hpp"
+#include "../app.hpp"
 
 namespace SetupTexture{
     unsigned int setup(App& app_data);
