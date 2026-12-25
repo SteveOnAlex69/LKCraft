@@ -18,13 +18,13 @@ unsigned int create_vertex_shader(App &app_data){
         "layout (location = 0) in vec3 aPos;\n"
         "layout (location = 1) in vec3 aUV;\n"
         "uniform mat4 transform;\n"
-        "out vec2 vUV;\n"
+        "out vec3 vUV;\n"
         "void main()\n"
         "{\n"
         "   vec4 tmp = transform * vec4(aPos, 1.0);\n"
         "   float near = 0.1;\n"
         "   gl_Position = vec4(tmp.x, tmp.y, tmp.z - near, tmp.z);\n"
-        "   vUV = vec2(aUV.x, aUV.y);"
+        "   vUV = aUV;"
         "}\0"
     ;
 
@@ -45,12 +45,13 @@ unsigned int create_vertex_shader(App &app_data){
 unsigned int create_fragment_shader(App &app_data){
     const char *fragmentShaderSource = 
         "#version 330 core\n"
-        "in vec2 vUV;\n"
+        "in vec3 vUV;\n"
         "out vec4 FragColor;\n"
         "uniform sampler2D atlas;\n"
         "void main()\n"
         "{\n"
-        "    FragColor = texture(atlas, vUV);\n"
+        "    vec2 vUV2 = vec2(vUV.x, vUV.y);\n"
+        "    FragColor = texture(atlas, vUV2) * vUV.z;\n"
         "}\0"
     ;
     unsigned int fragmentShader;

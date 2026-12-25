@@ -10,8 +10,11 @@ Done:
 - Configure a fragment shader that determine color.
 - Making a cube. (gay cube haha)
 - Rendering texture.
+- Make basic lighting.
 
 To do next:
-- Refactor the code.
+- Render many types of block.
+- Refactor the code (IP)
 - Making a super flat world.
 - Basic optimizations things.
+- Make elaborate lighting.

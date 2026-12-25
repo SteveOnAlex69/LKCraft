@@ -3,6 +3,7 @@
 #include "global/mesh_draw.hpp"
 #include "helper/four_matrix.hpp"
 #include "player_data.hpp"
+#include "drawing_cube.hpp"
 
 
 #include <iostream>
@@ -17,42 +18,23 @@ const float SENSITIVITY = 0.005;
 PlayerData player;
 
 void GameLogic::start_game(App &app_data){
+    for(int i = 0; i < 6; ++i) 
+        std::cout << DrawingCube::get_face_lighting(0, 0, 0, (Face)i) << " ";
+    std::cout << "\n";
     player = PlayerData{0, 0, 0, 0, 0};
-    std::vector<float> sample_vertices;
-    auto GETBIT = [](int x, int j){
-        return (x >> j) & 1;
-    };
-    for(int mask = 0; mask < 8; ++mask) {
-        if (GETBIT(mask, 0)) sample_vertices.push_back(0.0f);
-        else sample_vertices.push_back(-1.0f);
-        if (GETBIT(mask, 1)) sample_vertices.push_back(0.0f);
-        else sample_vertices.push_back(-1.0f);
-        if (GETBIT(mask, 2)) sample_vertices.push_back(5.0f);
-        else sample_vertices.push_back(4.0f);
+
+    std::vector<float> vertices, color;
+    for(int f = 0; f < 6; ++f){
+        std::vector<float> cur = DrawingCube::draw_face(app_data, 0, 0, 4, (Face)f);
+        for(int i = 0; i < cur.size(); i += 6){
+            for(int j = 0; j < 3; ++j) 
+                vertices.push_back(cur[i + j]);
+            for(int j = 3; j < 6; ++j) 
+                color.push_back(cur[i + j]);
+        }
     }
-    std::vector<float> vertices;
-    std::vector<float> color;
+
     std::vector<unsigned int> order;
-
-    for(int i = 0; i < 3; ++i) 
-    for(int x = 0; x <= 1; ++x){
-        std::vector<unsigned int> v1;
-        for(int mask = 0; mask < 8; ++mask) {
-            if (GETBIT(mask, i) == x) v1.push_back(mask);
-        }
-
-        for(int j = 0; j <= 1; ++j) for(int k = 0; k < 3; ++k){
-            int idx = j + k;
-            for(int t = 0; t < 3; ++t) {
-                vertices.push_back(sample_vertices[v1[idx] * 3 + t]);
-            }
-            std::pair<float, float> cur_color = app_data.get_UV(0, idx);
-            color.push_back(cur_color.first);
-            color.push_back(cur_color.second);
-            color.push_back(0);
-        }
-    }
-
     for(int i = 0; i < (int) vertices.size() / 3; ++i) 
         order.push_back(i);
     
