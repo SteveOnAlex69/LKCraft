@@ -20,6 +20,7 @@ Done:
     + After:
         + Number of floats: 12672
         + Number of triangles: 2112
+- Optimization 2: use 4 vertices for each face instead of 6. Number of floats dropped down to 8448.
 
 To do next:
 - Refactor the code (IP)

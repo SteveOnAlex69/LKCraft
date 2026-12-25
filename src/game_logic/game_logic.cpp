@@ -29,26 +29,33 @@ void GameLogic::start_game(App &app_data){
     for(int y = 1; y <= 3; ++y) 
         cunk.set_block(x, y, z, (Block) y);
 
-
+    unsigned int cnt = 0;
     std::vector<std::array<unsigned int, 5>> chunk_mesh = cunk.get_drawable_faces();
     for(auto i: chunk_mesh){
         int x = i[0] + 16, y = i[1], z = i[2] + 16, bl = i[3];
         for(int f = 0; f < 6; ++f){
             if (i[4] % 2){
                 std::vector<float> cur = DrawingCube::draw_face(app_data, x, y, z, (Block)bl, (Face)f);
-                for(int i = 0; i < cur.size(); i += 6){
-                    for(int j = 0; j < 3; ++j) 
-                        vertices.push_back(cur[i + j]);
-                    for(int j = 3; j < 6; ++j) 
-                        color.push_back(cur[i + j]);
+                for(int i = 0; i < cur.size(); i += 24){
+                    for(int t = 0; t < 24; t += 6){
+                        for(int j = 0; j < 3; ++j) 
+                            vertices.push_back(cur[i + t + j]);
+                        for(int j = 3; j < 6; ++j) 
+                            color.push_back(cur[i + t + j]);
+                    }
+                    order.push_back(cnt + 0);
+                    order.push_back(cnt + 1);
+                    order.push_back(cnt + 2);
+                    
+                    order.push_back(cnt + 3);
+                    order.push_back(cnt + 2);
+                    order.push_back(cnt + 1);
+                    cnt += 4;
                 }
             }
             i[4] /= 2;
         }   
     }
-
-    for(int i = 0; i < (int) vertices.size() / 3; ++i) 
-        order.push_back(i);
 
     std::cout << "Number of floats: " << vertices.size() << "\n";
     std::cout << "Number of triangles: " << order.size() / 2 << "\n";

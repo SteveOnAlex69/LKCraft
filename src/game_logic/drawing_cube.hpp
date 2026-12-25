@@ -56,8 +56,7 @@ namespace DrawingCube{
         float face_lighting = get_face_lighting(x, y, z, face);
         int texId = BlockInfo::get_texture_id(block, face);
 
-        for(int j = 0; j <= 1; ++j) for(int k = 0; k < 3; ++k){
-            int idx = j + k;
+        for(int idx = 0; idx <= 3; ++idx) {
             vertices.push_back(x + GETBIT(v1[idx], 0));
             vertices.push_back(y + GETBIT(v1[idx], 1));
             vertices.push_back(z + GETBIT(v1[idx], 2));
