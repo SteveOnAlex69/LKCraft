@@ -17,33 +17,13 @@ namespace DrawingCube{
         const Vec3 sun{{100, 300, 100}};
         const Vec3 pos = {{x + 0.5f, y + 0.5f, z + 0.5f}};
         const Vec3 diff = (sun - pos).normalize();
-        Vec3 norm;
 
         float value = 0;
-        switch(face){
-            case NORTH:
-                norm = Vec3{{-1.0f, 0.0f, 0.0f}};
-                break;
-            case SOUTH:
-                norm = Vec3{{1.0f, 0.0f, 0.0f}};
-                break;
-            case BOT:
-                norm = Vec3{{0.0f, -1.0f, 0.0f}};
-                break;
-            case TOP:
-                norm = Vec3{{0.0f, 1.0f, 0.0f}};
-                break;
-            case WEST:
-                norm = Vec3{{0.0f, 0.0f, -1.0f}};
-                break;
-            case EAST:
-                norm = Vec3{{0.0f, 0.0f, 1.0f}};
-                break;
-        }
+        int val = (int)face * 3;
+        
+        Vec3 norm = FaceInfo::get_normal(face);
         value = norm.dot(diff);
-        //value = LKMath::sigmoid(value * 5);
         value = LKMath::remap(value, -1, 1, 0.5, 1.0);
-        // swish them between 0 and 1
         return value;
     }
 

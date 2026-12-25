@@ -1,6 +1,8 @@
 #ifndef FACE_ONCE
 #define FACE_ONCE
 
+#include "helper/three_vector.hpp"
+
 enum Face{
     NORTH = 0,
     SOUTH = 1,
@@ -9,5 +11,23 @@ enum Face{
     WEST = 4,
     EAST = 5
 };
+
+namespace FaceInfo{
+    int face_normal[] = {
+        -1, 0, 0,
+        1, 0, 0,
+        0, -1, 0,
+        0, 1, 0,
+        0, 0, -1,
+        0, 0, 1
+    };
+
+    Vec3 get_normal(Face f){
+        int val = (int)f * 3;
+        return Vec3{{1.0f * FaceInfo::face_normal[val],
+            1.0f * FaceInfo::face_normal[val + 1],
+            1.0f * FaceInfo::face_normal[val + 2]}};
+    }
+}
 
 #endif

@@ -13,6 +13,14 @@ Done:
 - Make basic lighting.
 - Render many types of block.
 
+- Optimization 1: don't render the faces between two solid block. Benchmarked on drawing 16 x 16 x 3 blocks
+    + Before:
+        + Number of floats: 82944
+        + Number of triangles: 13824
+    + After:
+        + Number of floats: 12672
+        + Number of triangles: 2112
+
 To do next:
 - Refactor the code (IP)
 - Making a super flat world.

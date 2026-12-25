@@ -14,6 +14,15 @@ struct Matrix4{
         a = b;
     }
     
+
+    Matrix4 operator * (Matrix4 other){
+        return Matrix4(multiply(a, other.a));
+    }
+
+    float* data(){return a.data();}
+
+private:
+
     std::array<float, 16> multiply(const std::array<float, 16>& a, const std::array<float, 16>& b) {
         std::array<float, 16> res{};
         for (int r = 0; r < 4; ++r) {
@@ -27,12 +36,6 @@ struct Matrix4{
         }
         return res;
     }
-
-    Matrix4 operator * (Matrix4 other){
-        return Matrix4(multiply(a, other.a));
-    }
-
-    float* data(){return a.data();}
 };
 
 #endif

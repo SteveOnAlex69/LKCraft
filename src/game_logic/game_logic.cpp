@@ -4,7 +4,7 @@
 #include "helper/four_matrix.hpp"
 #include "player_data.hpp"
 #include "drawing_cube.hpp"
-
+#include "world_building/chunk.hpp"
 
 #include <iostream>
 #include <vector>
@@ -21,20 +21,37 @@ void GameLogic::start_game(App &app_data){
     player = PlayerData{0, 0, 0, 0, 0};
 
     std::vector<float> vertices, color;
-    for(int b = 0; b <= 3; ++b) 
-    for(int f = 0; f < 6; ++f){
-        std::vector<float> cur = DrawingCube::draw_face(app_data, b * 4, 0, 4, (Block)b, (Face)f);
-        for(int i = 0; i < cur.size(); i += 6){
-            for(int j = 0; j < 3; ++j) 
-                vertices.push_back(cur[i + j]);
-            for(int j = 3; j < 6; ++j) 
-                color.push_back(cur[i + j]);
-        }
+    std::vector<unsigned int> order;
+    
+    Chunk cunk;
+    for(int x = 0; x < 16; ++x)
+    for(int z = 0; z < 16; ++z) 
+    for(int y = 1; y <= 3; ++y) 
+        cunk.set_block(x, y, z, (Block) y);
+
+
+    std::vector<std::array<unsigned int, 5>> chunk_mesh = cunk.get_drawable_faces();
+    for(auto i: chunk_mesh){
+        int x = i[0] + 16, y = i[1], z = i[2] + 16, bl = i[3];
+        for(int f = 0; f < 6; ++f){
+            if (i[4] % 2){
+                std::vector<float> cur = DrawingCube::draw_face(app_data, x, y, z, (Block)bl, (Face)f);
+                for(int i = 0; i < cur.size(); i += 6){
+                    for(int j = 0; j < 3; ++j) 
+                        vertices.push_back(cur[i + j]);
+                    for(int j = 3; j < 6; ++j) 
+                        color.push_back(cur[i + j]);
+                }
+            }
+            i[4] /= 2;
+        }   
     }
 
-    std::vector<unsigned int> order;
     for(int i = 0; i < (int) vertices.size() / 3; ++i) 
         order.push_back(i);
+
+    std::cout << "Number of floats: " << vertices.size() << "\n";
+    std::cout << "Number of triangles: " << order.size() / 2 << "\n";
     
     my_mesh = Mesh(order);
     my_mesh.add_vbo(3, vertices);
