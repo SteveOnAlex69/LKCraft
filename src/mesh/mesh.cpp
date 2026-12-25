@@ -35,9 +35,9 @@ void Mesh::init_mesh(std::vector<unsigned int> order){
     glBindVertexArray(0);
 }
 
-void Mesh::add_vbo(std::vector<float> vertices){
-    assert(vertices.size() % 3 == 0 && "The number of float passed in Mesh::add_vbo must be divisible by 3\n");
-    assert(vertices.size() / 3 >= mesh_vertices_cnt && "The number of vertices passed in Mesh::add_vbo is less than what the EBO asked for\n" );
+void Mesh::add_vbo(int info_sz, std::vector<float> vertices){
+    assert(vertices.size() % info_sz == 0 && "The number of float passed in Mesh::add_vbo must be divisible by info_sz\n");
+    assert(vertices.size() / info_sz >= mesh_vertices_cnt && "The number of vertices passed in Mesh::add_vbo is less than what the EBO asked for\n" );
     
     glBindVertexArray(VAO);
 
@@ -46,7 +46,7 @@ void Mesh::add_vbo(std::vector<float> vertices){
     glBindBuffer(GL_ARRAY_BUFFER, vbo);  
     glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), vertices.data(), GL_STATIC_DRAW);
     
-    glVertexAttribPointer(VBO.size(), 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)0);
+    glVertexAttribPointer(VBO.size(), info_sz, GL_FLOAT, GL_FALSE, info_sz * sizeof(float), (void*)0);
     glEnableVertexAttribArray(VBO.size());
     
     VBO.push_back(vbo);

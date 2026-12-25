@@ -6,6 +6,7 @@
 
 #include "app.hpp"
 #include "mesh/mesh.hpp"
+#include "helper/four_matrix.hpp"
 
 #include <string>
 #include <vector>
@@ -17,8 +18,8 @@ namespace MeshDrawer{
     void draw(App& app_data, Mesh mesh);
     
     // assuming input to shader
-    void draw(App& app_data, Mesh mesh, std::vector<
-        std::pair<std::string, std::array<float, 16>>> arr);
+    void draw(App& app_data, Mesh mesh, 
+        std::vector<std::pair<std::string, Matrix4>> arr);
 }
 
 #endif

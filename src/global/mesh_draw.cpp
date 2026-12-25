@@ -8,12 +8,12 @@ void MeshDrawer::draw(App& app_data, Mesh mesh){
     glBindVertexArray(0);
 }
 
-void MeshDrawer::draw(App& app_data, Mesh mesh, std::vector<
-    std::pair<std::string, std::array<float, 16>>> arr){ 
+void MeshDrawer::draw(App& app_data, Mesh mesh, 
+    std::vector<std::pair<std::string, Matrix4>> arr){ 
     
     glUseProgram(app_data.defaultShader);
 
-    for(std::pair<std::string, std::array<float, 16>> i: arr){
+    for(std::pair<std::string, Matrix4> i: arr){
         int loc = glGetUniformLocation(app_data.defaultShader, i.first.c_str());
         glUniformMatrix4fv(loc, 1, GL_TRUE, i.second.data());
     }

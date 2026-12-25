@@ -1,6 +1,8 @@
 #include "game_logic.hpp"
 #include "mesh/mesh.hpp"
 #include "global/mesh_draw.hpp"
+#include "helper/four_matrix.hpp"
+#include "player_data.hpp"
 
 
 #include <iostream>
@@ -12,10 +14,10 @@ Mesh my_mesh;
 const float MOVING_SPEED = 0.005;
 const float SENSITIVITY = 0.005;
 // {x, y, z, yaw, pitch}
-std::array<float, 5> player_pos;
+PlayerData player;
 
 void GameLogic::start_game(App &app_data){
-    player_pos = {{0, 0, 0, 0, 0}};
+    player = PlayerData{0, 0, 0, 0, 0};
     std::vector<float> sample_vertices;
     auto GETBIT = [](int x, int j){
         return (x >> j) & 1;
@@ -55,8 +57,8 @@ void GameLogic::start_game(App &app_data){
         order.push_back(i);
     
     my_mesh = Mesh(order);
-    my_mesh.add_vbo(vertices);
-    my_mesh.add_vbo(color);
+    my_mesh.add_vbo(3, vertices);
+    my_mesh.add_vbo(3, color);
 
     glfwSetInputMode(app_data.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -81,16 +83,11 @@ void handle_mouse(GLFWwindow* window) {
         lastMousePos = {{xpos, ypos}};
         firstMouse = false;
     }
-    float dx = xpos - lastMousePos[0];
-    float dy = lastMousePos[1] - ypos; 
+    float dx = float(xpos - lastMousePos[0]);
+    float dy = float(lastMousePos[1] - ypos); 
     lastMousePos = {{xpos, ypos}};
 
-    player_pos[3] += dx * SENSITIVITY;
-    player_pos[4] += dy * SENSITIVITY;
-
-    // Clamp pitch
-    const float PI = std::acos(-1);
-    player_pos[4] = std::max(-PI / 2, std::min(PI / 2, player_pos[4]));
+    player.mouse_movement(dx * SENSITIVITY, dy * SENSITIVITY);
 }
 
 void processInput(App &app_data, unsigned int delta){
@@ -99,79 +96,26 @@ void processInput(App &app_data, unsigned int delta){
         glfwSetWindowShouldClose(window, true);
 
     float distance_moved = delta * MOVING_SPEED;
-    if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS){
-        player_pos[1] += distance_moved;
-    }
-    if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS){
-        player_pos[1] -= distance_moved;
-    }
+    if (glfwGetKey(window, GLFW_KEY_SPACE) == GLFW_PRESS)
+        player.up(distance_moved);
+    if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS)
+        player.down(distance_moved);
 
-    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS){
-        player_pos[0] += std::sin(player_pos[3]) * distance_moved;
-        player_pos[2] += std::cos(player_pos[3]) * distance_moved;
-    }
-    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS){
-        player_pos[0] -= std::sin(player_pos[3]) * distance_moved;
-        player_pos[2] -= std::cos(player_pos[3]) * distance_moved;
-    }
-    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS){
-        player_pos[0] -= std::cos(player_pos[3]) * distance_moved;
-        player_pos[2] += std::sin(player_pos[3]) * distance_moved;
-    }
-    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS){
-        player_pos[0] += std::cos(player_pos[3]) * distance_moved;
-        player_pos[2] -= std::sin(player_pos[3]) * distance_moved;
-    }
+    if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS)
+        player.walk_forward(distance_moved);
+    if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS)
+        player.walk_backward(distance_moved);
+    if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS)
+        player.walk_left(distance_moved);
+    if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
+        player.walk_right(distance_moved);
 
     handle_mouse(window);
 }
 
-std::array<float, 16> multiply(const std::array<float, 16>& a, const std::array<float, 16>& b) {
-    std::array<float, 16> res{};
-    for (int r = 0; r < 4; ++r) {
-        for (int c = 0; c < 4; ++c) {
-            float sum = 0.0f;
-            for (int k = 0; k < 4; ++k) {
-                sum += a[r * 4 + k] * b[k * 4 + c];
-            }
-            res[r * 4 + c] = sum;
-        }
-    }
-    return res;
-}
-
-std::array<float, 16> obtain_matrix(){
-
-    std::array<float, 16> translation = {{
-        1, 0, 0, -player_pos[0],
-        0, 1, 0, -player_pos[1],
-        0, 0, 1, -player_pos[2],
-        0, 0, 0, 1
-    }};
-
-    float c = std::cos(player_pos[3]), s = std::sin(player_pos[3]);
-    std::array<float, 16> rotate_yaw = {{
-        c, 0, -s, 0,
-        0, 1, 0, 0,
-        s, 0, c, 0,
-        0, 0, 0, 1
-    }};
-
-    c = std::cos(player_pos[4]), s = std::sin(player_pos[4]);
-    std::array<float, 16> rotate_pitch = {{
-        1, 0, 0, 0,
-        0, c, -s, 0,
-        0, s, c, 0,
-        0, 0, 0, 1
-    }};
-
-    std::array<float, 16> ans = multiply(multiply(rotate_pitch, rotate_yaw), translation);
-    return ans;
-}
-
 void draw_mesh(App &app_data){
-    std::vector<std::pair<std::string, std::array<float, 16>>> arr;
-    arr.push_back(std::make_pair("transform", obtain_matrix()));
+    std::vector<std::pair<std::string, Matrix4>> arr;
+    arr.push_back(std::make_pair("transform", player.get_extrinsic_matrix()));
     MeshDrawer::draw(app_data, my_mesh, arr);
 }
 

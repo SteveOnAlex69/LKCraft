@@ -13,7 +13,7 @@ struct Mesh{
     
     Mesh();
     Mesh(std::vector<unsigned int> order);
-    void add_vbo(std::vector<float> vbo);
+    void add_vbo(int info_sz, std::vector<float> vbo);
 
 private:
     void init_mesh(std::vector<unsigned int> order);
