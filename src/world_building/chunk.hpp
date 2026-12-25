@@ -34,8 +34,8 @@ struct Chunk{
         for(unsigned int k = 0; k < BZ; ++k) if (blocks[i][j][k] != AIR) {
             unsigned int mask = 0;
             for(unsigned int f = 0; f < 6; ++f){
-                Vec3 norm = FaceInfo::get_normal((Face)f);
-                if (get_block(i + norm.a[0], j + norm.a[1], k + norm.a[2]) == AIR){
+                std::array<int, 3> norm = FaceInfo::get_normal_raw((Face)f);
+                if (get_block(i + norm[0], j + norm[1], k + norm[2]) == AIR){
                     mask += (1LL << (f));
                 }
             } 

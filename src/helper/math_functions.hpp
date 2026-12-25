@@ -5,7 +5,7 @@
 
 namespace LKMath{
     float sigmoid(float x){
-        return 1.0 / (1.0 + std::exp(-x));
+        return 1.0f / (1.0f + std::exp(-x));
     }
 
     // remap from [l, r] to [u, v]

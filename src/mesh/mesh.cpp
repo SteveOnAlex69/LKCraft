@@ -2,12 +2,7 @@
 #include <cassert>
 #include <iostream> 
 
-Mesh::Mesh(){
-    VAO = EBO = 0;
-    mesh_size = 0;
-}
-
-Mesh::Mesh(std::vector<unsigned int> order){
+raw_mesh::raw_mesh(std::vector<unsigned int> order){
     //assert(vertices.size() % 3 == 0 && "The number of float passed in Mesh::Mesh must be divisible by 3\n");
     assert(order.size() % 3 == 0 && "The number of triangle passed in Mesh::Mesh must be divisible by 3\n");
 
@@ -18,7 +13,7 @@ Mesh::Mesh(std::vector<unsigned int> order){
     init_mesh(order);
 }
 
-void Mesh::init_mesh(std::vector<unsigned int> order){
+void raw_mesh::init_mesh(std::vector<unsigned int> order){
     mesh_size = order.size();
     GLint currentVAO = 0;
     glGetIntegerv(GL_VERTEX_ARRAY_BINDING, &currentVAO);
@@ -35,7 +30,7 @@ void Mesh::init_mesh(std::vector<unsigned int> order){
     glBindVertexArray(0);
 }
 
-void Mesh::add_vbo(int info_sz, std::vector<float> vertices){
+void raw_mesh::add_vbo(int info_sz, std::vector<float> vertices){
     assert(vertices.size() % info_sz == 0 && "The number of float passed in Mesh::add_vbo must be divisible by info_sz\n");
     assert(vertices.size() / info_sz >= mesh_vertices_cnt && "The number of vertices passed in Mesh::add_vbo is less than what the EBO asked for\n" );
     

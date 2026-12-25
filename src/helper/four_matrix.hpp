@@ -23,13 +23,13 @@ struct Matrix4{
 
 private:
 
-    std::array<float, 16> multiply(const std::array<float, 16>& a, const std::array<float, 16>& b) {
+    std::array<float, 16> multiply(const std::array<float, 16>& A, const std::array<float, 16>& B) {
         std::array<float, 16> res{};
         for (int r = 0; r < 4; ++r) {
             for (int c = 0; c < 4; ++c) {
                 float sum = 0.0f;
                 for (int k = 0; k < 4; ++k) {
-                    sum += a[r * 4 + k] * b[k * 4 + c];
+                    sum += A[r * 4 + k] * B[k * 4 + c];
                 }
                 res[r * 4 + c] = sum;
             }

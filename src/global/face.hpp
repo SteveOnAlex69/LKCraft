@@ -28,6 +28,11 @@ namespace FaceInfo{
             1.0f * FaceInfo::face_normal[val + 1],
             1.0f * FaceInfo::face_normal[val + 2]}};
     }
+
+    std::array<int, 3> get_normal_raw(Face f){
+        int val = (int)f * 3;
+        return {{ FaceInfo::face_normal[val], FaceInfo::face_normal[val + 1],  FaceInfo::face_normal[val + 2]}};
+    }
 }
 
 #endif

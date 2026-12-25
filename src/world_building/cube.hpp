@@ -1,5 +1,5 @@
-#ifndef DRAWING_CUBE_ONCE
-#define DRAWING_CUBE_ONCE
+#ifndef CUBE_ONCE
+#define CUBE_ONCE
 
 #include <cassert>
 #include <vector>

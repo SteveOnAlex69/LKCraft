@@ -3,8 +3,8 @@
 void MeshDrawer::draw(App& app_data, Mesh mesh){
     glUseProgram(app_data.defaultShader);
 
-    glBindVertexArray(mesh.VAO);
-    glDrawElements(GL_TRIANGLES, mesh.mesh_size, GL_UNSIGNED_INT, 0);
+    glBindVertexArray(mesh.VAO());
+    glDrawElements(GL_TRIANGLES, mesh.mesh_size(), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }
 
@@ -18,11 +18,11 @@ void MeshDrawer::draw(App& app_data, Mesh mesh,
         glUniformMatrix4fv(loc, 1, GL_TRUE, i.second.data());
     }
 
-    glBindVertexArray(mesh.VAO);
+    glBindVertexArray(mesh.VAO());
 
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_2D, app_data.atlas);
 
-    glDrawElements(GL_TRIANGLES, mesh.mesh_size, GL_UNSIGNED_INT, 0);
+    glDrawElements(GL_TRIANGLES, mesh.mesh_size(), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }

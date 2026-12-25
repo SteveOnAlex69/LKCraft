@@ -3,8 +3,7 @@
 #include "global/mesh_draw.hpp"
 #include "helper/four_matrix.hpp"
 #include "player_data.hpp"
-#include "drawing_cube.hpp"
-#include "world_building/chunk.hpp"
+#include "world_building/world.hpp"
 
 #include <iostream>
 #include <vector>
@@ -12,57 +11,14 @@
 
 Mesh my_mesh;
 
-const float MOVING_SPEED = 0.005;
+const float MOVING_SPEED = 0.01;
 const float SENSITIVITY = 0.005;
 // {x, y, z, yaw, pitch}
 PlayerData player;
+World world;
 
 void GameLogic::start_game(App &app_data){
-    player = PlayerData{0, 0, 0, 0, 0};
-
-    std::vector<float> vertices, color;
-    std::vector<unsigned int> order;
-    
-    Chunk cunk;
-    for(int x = 0; x < 16; ++x)
-    for(int z = 0; z < 16; ++z) 
-    for(int y = 1; y <= 3; ++y) 
-        cunk.set_block(x, y, z, (Block) y);
-
-    unsigned int cnt = 0;
-    std::vector<std::array<unsigned int, 5>> chunk_mesh = cunk.get_drawable_faces();
-    for(auto i: chunk_mesh){
-        int x = i[0] + 16, y = i[1], z = i[2] + 16, bl = i[3];
-        for(int f = 0; f < 6; ++f){
-            if (i[4] % 2){
-                std::vector<float> cur = DrawingCube::draw_face(app_data, x, y, z, (Block)bl, (Face)f);
-                for(int i = 0; i < cur.size(); i += 24){
-                    for(int t = 0; t < 24; t += 6){
-                        for(int j = 0; j < 3; ++j) 
-                            vertices.push_back(cur[i + t + j]);
-                        for(int j = 3; j < 6; ++j) 
-                            color.push_back(cur[i + t + j]);
-                    }
-                    order.push_back(cnt + 0);
-                    order.push_back(cnt + 1);
-                    order.push_back(cnt + 2);
-                    
-                    order.push_back(cnt + 3);
-                    order.push_back(cnt + 2);
-                    order.push_back(cnt + 1);
-                    cnt += 4;
-                }
-            }
-            i[4] /= 2;
-        }   
-    }
-
-    std::cout << "Number of floats: " << vertices.size() << "\n";
-    std::cout << "Number of triangles: " << order.size() / 2 << "\n";
-    
-    my_mesh = Mesh(order);
-    my_mesh.add_vbo(3, vertices);
-    my_mesh.add_vbo(3, color);
+    player = PlayerData{0, 69, 0, 0, 0};
 
     glfwSetInputMode(app_data.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -71,7 +27,6 @@ void GameLogic::start_game(App &app_data){
         glfwSetInputMode(app_data.window, GLFW_RAW_MOUSE_MOTION, GLFW_TRUE);
     }
 
-    
     glClearColor(0.6f, 0.8f, 1.0f, 1.0f);
 }
 
@@ -115,12 +70,16 @@ void processInput(App &app_data, unsigned int delta){
         player.walk_right(distance_moved);
 
     handle_mouse(window);
+    player.clip();
 }
 
 void draw_mesh(App &app_data){
     std::vector<std::pair<std::string, Matrix4>> arr;
     arr.push_back(std::make_pair("transform", player.get_extrinsic_matrix()));
-    MeshDrawer::draw(app_data, my_mesh, arr);
+
+    std::vector<Mesh> meth = world.get_meshes_radius(app_data, world.get_chunk(player.x, player.z), 4);
+    for(auto i: meth) 
+        MeshDrawer::draw(app_data, i, arr);
 }
 
 void GameLogic::each_frame(App &app_data, unsigned int delta){
