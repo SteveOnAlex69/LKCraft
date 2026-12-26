@@ -20,6 +20,11 @@ namespace MeshDrawer{
     // assuming input to shader
     void draw(App& app_data, Mesh mesh, 
         std::vector<std::pair<std::string, Matrix4>> arr);
+
+        
+    // assuming input to shader
+    void draw(App& app_data, const std::vector<Mesh> &meshes, 
+        std::vector<std::pair<std::string, Matrix4>> arr);
 }
 
 #endif

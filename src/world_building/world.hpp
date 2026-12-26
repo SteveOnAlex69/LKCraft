@@ -7,11 +7,15 @@
 #include <map>
 #include <algorithm>
 
+#include "helper/fake_map.hpp"
+
 // consist of 16 x 256 x 16 blocks
 struct World{
     /// load the world slowly on purpose
-    float lazy_factor = 0.2;
-    std::map<std::pair<int,int>, std::shared_ptr<ChunkMesh>> mp;
+    float lazy_factor = 1;
+
+    // super chunk
+    std::map<std::pair<int,int>, FakeMap<ChunkMesh>> mp;
 
     int get_chunk(float x){
         if (x >= 0) return (int) x / 16;
@@ -26,22 +30,21 @@ struct World{
         lazy_factor = lazy;
     }
     
-    void set_block(int x, int y, int z, Block bl){
-        std::pair<int,int> chunk_pos = get_chunk(x, z);
-        if (!mp.count(chunk_pos))
-            generate_chunk(chunk_pos);
-        mp[chunk_pos] -> set_block(x - chunk_pos.first * 16, y, z - chunk_pos.second * 16, bl);
-    }
-    Block get_block(int x, int y, int z){
-        std::pair<int,int> chunk_pos = get_chunk(x, z);
-        if (!mp.count(chunk_pos))
-            return AIR;
-        return mp[chunk_pos] -> get_block(x - chunk_pos.first * 16, y, z - chunk_pos.second * 16);
-    }
+    // void set_block(int x, int y, int z, Block bl){
+    //     std::pair<int,int> chunk_pos = get_chunk(x, z);
+    //     if (!mp.count(chunk_pos))
+    //         generate_chunk(chunk_pos);
+    //     mp[chunk_pos] -> set_block(x - chunk_pos.first * 16, y, z - chunk_pos.second * 16, bl);
+    // }
+    // Block get_block(int x, int y, int z){
+    //     std::pair<int,int> chunk_pos = get_chunk(x, z);
+    //     if (!mp.count(chunk_pos))
+    //         return AIR;
+    //     return mp[chunk_pos] -> get_block(x - chunk_pos.first * 16, y, z - chunk_pos.second * 16);
+    // }
 
-    void generate_chunk(std::pair<int,int> chunk_pos){
-        auto cur = std::make_shared<ChunkMesh>(chunk_pos);
-        mp[chunk_pos] = cur;
+    ChunkMesh* generate_chunk(std::pair<int,int> chunk_pos){
+        auto cur = new ChunkMesh(chunk_pos);
 
         for(int x = 0; x < 16; ++x)
         for(int z = 0; z < 16; ++z){
@@ -53,12 +56,8 @@ struct World{
             for(int y = lim - 1; y < lim; ++y)
                 cur -> set_block(x, y, z, GRASS);
         }
-    }
-
-    Mesh get_mesh(App &app_data, std::pair<int, int> chunk_pos){
-        Mesh empty;
-        if (mp.count(chunk_pos) == 0) return empty;
-        return mp[chunk_pos] -> get_mesh(app_data);
+        
+        return cur;
     }
 
     bool can_render(std::pair<int, int> chunk_pos, Vec3 player_pos, Vec3 player_ray){
@@ -88,6 +87,8 @@ struct World{
         float sp = std::sin(player.pitch), cp = std::cos(player.pitch);
         Vec3 player_ray{{sy * cp, sp, cy * cp}};
 
+        std::pair<int, int> super_chunk_pos = get_chunk(chunk_pos.first, chunk_pos.second);
+        int _r = (r + 15) / 16;
         std::vector<std::pair<int,int>> bruh;
         for(int i = -r; i <= r; ++i) 
         for(int j = -r; j <= r; ++j) 
@@ -96,24 +97,40 @@ struct World{
         std::sort(bruh.begin(), bruh.end(), [](std::pair<int, int> x, std::pair<int, int> y){
             return std::abs(x.first) + std::abs(x.second) < std::abs(y.first) + std::abs(y.second);
         });
+        int m = _r * 2 + 1;
+        std::vector<FakeMap<ChunkMesh>*> son_mex(m * m, nullptr);
+        for(int i = -_r; i <= _r; ++i)
+        for(int j = -_r; j <= _r; ++j) {
+            int idx = (i + _r) * m + (j + _r);
+            std::pair<int, int> pos = {super_chunk_pos.first + i, super_chunk_pos.second + j};
+            son_mex[idx] = &mp[pos];
+        }        
 
         std::vector<Mesh> ans;
         int dirty_chunk = 0;
         bool accept_generate = Rngesus::randFloat(0, 1) <= lazy_factor - dirty_chunk;
 
         for(std::pair<int,int> p: bruh){
-            if (!can_render({chunk_pos.first + p.first, chunk_pos.second + p.second}, player_pos, player_ray))
+            std::pair<int,int> cur_chunk = {chunk_pos.first + p.first, chunk_pos.second + p.second};
+            std::pair<int,int> super_cur_chunk = get_chunk(cur_chunk.first, cur_chunk.second);
+            int super_cur_x = super_cur_chunk.first - super_chunk_pos.first + _r;
+            int super_cur_y = super_cur_chunk.second - super_chunk_pos.second + _r;
+            int idx = super_cur_x * m + super_cur_y;
+            
+            FakeMap<ChunkMesh>* cur = son_mex[idx];
+            if (!can_render(cur_chunk, player_pos, player_ray))
                 continue;
 
+            int _x = cur_chunk.first & 15, _z = cur_chunk.second & 15;
             std::pair<int,int> mf = {chunk_pos.first + p.first, chunk_pos.second + p.second};
-            if (accept_generate && mp.count(mf) == 0){
+            if (accept_generate && cur -> get(_x, _z) == nullptr){
                 dirty_chunk++;
                 accept_generate = Rngesus::randFloat(0, 1) <= lazy_factor - dirty_chunk;
-                generate_chunk(mf);
+                cur -> set(_x, _z, generate_chunk(mf));
             }
-            if (mp.count(mf))
-                ans.push_back(get_mesh(app_data, mf));
-        } 
+            if (cur -> get(_x, _z) != nullptr)
+                ans.push_back(cur -> get(_x, _z) -> get_mesh(app_data));
+        }
         return ans;
     }
 };

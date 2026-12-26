@@ -80,6 +80,9 @@ void processInput(App &app_data, unsigned int delta){
     player.clip();
 }
 
+std::vector<Mesh> meth;
+unsigned int total_delta = 0;
+
 void draw_mesh(App &app_data){
     std::vector<std::pair<std::string, Matrix4>> arr;
 
@@ -92,13 +95,13 @@ void draw_mesh(App &app_data){
     Matrix4 mat = bruh * player.get_extrinsic_matrix();
     arr.push_back(std::make_pair("transform", mat));
 
-    std::vector<Mesh> meth = world.get_meshes_radius(app_data, player, 12);
+    meth = world.get_meshes_radius(app_data, player, 12);
 
-    for(auto i: meth) 
-        MeshDrawer::draw(app_data, i, arr);
+    MeshDrawer::draw(app_data, meth, arr);
 }
 
 void GameLogic::each_frame(App &app_data, unsigned int delta){
+    total_delta += delta;
     // clearing the screen
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 

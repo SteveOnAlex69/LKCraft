@@ -41,7 +41,6 @@ namespace DrawingCube{
                 return {{0, 1, 2, 3}};
             case EAST:
                 return {{4, 5, 6, 7}};
-                
         }
         assert(false && "What the hell are you doing?");
     }

@@ -33,8 +33,8 @@ struct Mesh{
         son_mex -> add_vbo(info_sz, vbo);
     }
 
-    unsigned int VAO(){return son_mex -> VAO;}
-    unsigned int mesh_size(){return son_mex -> mesh_size;}
+    unsigned int VAO() const {return son_mex -> VAO;}
+    unsigned int mesh_size() const {return son_mex -> mesh_size;}
 
 };
 
