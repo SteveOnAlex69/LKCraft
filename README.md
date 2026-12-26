@@ -22,6 +22,7 @@ Done:
         + Number of triangles: 2112
 - Optimization 2: use 4 vertices for each face instead of 6. Number of floats dropped down to 8448.
 - Make infinite terrain generation, with lazy chunk loading.
+- Optimization 3: added frustum culling, improved fps from 250 to 500.
 
 To do next:
 - Refactor the code (IP)

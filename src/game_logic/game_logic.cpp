@@ -2,8 +2,8 @@
 #include "mesh/mesh.hpp"
 #include "global/mesh_draw.hpp"
 #include "helper/four_matrix.hpp"
-#include "player_data.hpp"
 #include "world_building/world.hpp"
+#include "entity/player.hpp"
 
 #include <iostream>
 #include <vector>
@@ -14,11 +14,12 @@ Mesh my_mesh;
 const float MOVING_SPEED = 0.01;
 const float SENSITIVITY = 0.005;
 // {x, y, z, yaw, pitch}
-PlayerData player;
+Player player;
 World world;
+float fov = 1;
 
 void GameLogic::start_game(App &app_data){
-    player = PlayerData{0, 69, 0, 0, 0};
+    player = Player{0, 69, 0, 0, 0};
 
     glfwSetInputMode(app_data.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -46,7 +47,7 @@ void handle_mouse(GLFWwindow* window) {
     float dy = float(lastMousePos[1] - ypos); 
     lastMousePos = {{xpos, ypos}};
 
-    player.mouse_movement(dx * SENSITIVITY, dy * SENSITIVITY);
+    player.rotate_head(dx * SENSITIVITY, dy * SENSITIVITY);
 }
 
 void processInput(App &app_data, unsigned int delta){
@@ -69,15 +70,30 @@ void processInput(App &app_data, unsigned int delta){
     if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS)
         player.walk_right(distance_moved);
 
+        
+    if (glfwGetKey(window, GLFW_KEY_O) == GLFW_PRESS)
+        fov /= std::exp(0.001 * delta);
+    if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS)
+        fov *= std::exp(0.001 * delta);
+
     handle_mouse(window);
     player.clip();
 }
 
 void draw_mesh(App &app_data){
     std::vector<std::pair<std::string, Matrix4>> arr;
-    arr.push_back(std::make_pair("transform", player.get_extrinsic_matrix()));
 
-    std::vector<Mesh> meth = world.get_meshes_radius(app_data, world.get_chunk(player.x, player.z), 4);
+    Matrix4 bruh{{
+        1, 0, 0, 0,
+        0, 1, 0, 0,
+        0, 0, fov, 0,
+        0, 0, 0, 1,
+    }};
+    Matrix4 mat = bruh * player.get_extrinsic_matrix();
+    arr.push_back(std::make_pair("transform", mat));
+
+    std::vector<Mesh> meth = world.get_meshes_radius(app_data, player, 12);
+
     for(auto i: meth) 
         MeshDrawer::draw(app_data, i, arr);
 }

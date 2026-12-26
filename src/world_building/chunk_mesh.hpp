@@ -54,13 +54,13 @@ struct ChunkMesh{
                         for(int j = 3; j < 6; ++j) 
                             color.push_back(cur[i + t + j]);
                     }
-                    order.push_back(cnt + 0);
-                    order.push_back(cnt + 1);
-                    order.push_back(cnt + 2);
-                    
-                    order.push_back(cnt + 3);
-                    order.push_back(cnt + 2);
-                    order.push_back(cnt + 1);
+
+                    int mul = 1;
+                    if (f == 5 || f == 0 || f == 2) mul = -1;
+                    for(int it = -1; it <= 1; ++it)
+                        order.push_back(cnt + 1 + it * mul);
+                    for(int it = -1; it <= 1; ++it)
+                        order.push_back(cnt + 2 - it * mul);
                     cnt += 4;
                 }
             }   

@@ -3,7 +3,7 @@
 
 #include "helper/three_vector.hpp"
 
-enum Face{
+enum Face: uint8_t{
     NORTH = 0,
     SOUTH = 1,
     BOT = 2,
@@ -13,7 +13,7 @@ enum Face{
 };
 
 namespace FaceInfo{
-    int face_normal[] = {
+    int8_t face_normal[] = {
         -1, 0, 0,
         1, 0, 0,
         0, -1, 0,

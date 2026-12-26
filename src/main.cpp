@@ -27,18 +27,33 @@ int main()
     app_data.atlas = atlas;
     
     glEnable(GL_DEPTH_TEST);
+    glEnable(GL_CULL_FACE);
+    glCullFace(GL_BACK);  
+    glFrontFace(GL_CCW);
     GameLogic::start_game(app_data);
 
     clock_t last_frame = clock();
+
+    unsigned accumulated_delta = 0;
+    unsigned int frame_cnt = 0;
     while(!glfwWindowShouldClose(app_data.window)){
         clock_t cur_frame = clock();
         unsigned int delta = cur_frame - last_frame;
         last_frame = cur_frame;
 
+        accumulated_delta += delta;
+        frame_cnt++;
+
         GameLogic::each_frame(app_data, delta);
 
         glfwSwapBuffers(app_data.window);
         glfwPollEvents();    
+
+        if (accumulated_delta >= 1000){
+            std::cout << "FPS = " << frame_cnt << std::endl;
+            accumulated_delta = 0;
+            frame_cnt = 0;
+        }
     }
 
     glfwTerminate();

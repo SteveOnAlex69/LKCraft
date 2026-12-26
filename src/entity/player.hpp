@@ -1,0 +1,42 @@
+#ifndef PLAYER_ONCE
+#define PLAYER_ONCE
+
+#include "entity.hpp"
+
+struct Player: public Entity{
+
+    Player(): Entity(){}
+    Player(float _x, float _y, float _z, float _yaw, float _pitch): 
+        Entity(_x, _y, _z, _yaw, _pitch){}
+
+    // how should the outside world transform wrt the player
+    Matrix4 get_extrinsic_matrix(){
+        Matrix4 translation{{
+            1, 0, 0, -x,
+            0, 1, 0, -y,
+            0, 0, 1, -z,
+            0, 0, 0, 1
+        }};
+
+        float c = std::cos(yaw), s = std::sin(yaw);
+        Matrix4 rotate_yaw{{
+            c, 0, -s, 0,
+            0, 1, 0, 0,
+            s, 0, c, 0,
+            0, 0, 0, 1
+        }};
+
+        c = std::cos(pitch), s = std::sin(pitch);
+        Matrix4 rotate_pitch{{
+            1, 0, 0, 0,
+            0, c, -s, 0,
+            0, s, c, 0,
+            0, 0, 0, 1
+        }};
+
+        Matrix4 ans = rotate_pitch * rotate_yaw * translation;
+        return ans;
+    }
+};
+
+#endif
