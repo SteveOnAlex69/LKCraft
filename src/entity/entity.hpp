@@ -1,7 +1,7 @@
 #ifndef ENTITY_ONCE
 #define ENTITY_ONCE
 
-#include "helper/four_matrix.hpp"
+#include "helper/math_matrix.hpp"
 #include <cmath>
 
 struct Entity{

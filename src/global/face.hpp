@@ -1,7 +1,7 @@
 #ifndef FACE_ONCE
 #define FACE_ONCE
 
-#include "helper/three_vector.hpp"
+#include "helper/math_vector.hpp"
 
 enum Face: uint8_t{
     NORTH = 0,

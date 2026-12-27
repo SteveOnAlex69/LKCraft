@@ -1,0 +1,87 @@
+#ifndef MATHVECTOR_ONCE
+#define MATHVECTOR_ONCE
+
+#include <array>
+#include <cmath>
+
+template<unsigned int T>
+struct Vec{
+    std::array<float, T> a;
+
+    Vec(){
+        fill(a.begin(), a.end(), 0);
+    }
+
+    Vec(std::array<float, T> b){
+        a = b;
+    }
+
+    Vec<T>& operator += (Vec<T> other){
+        for(int it = 0; it < T; ++it)
+            a[it] += other.a[it];
+        return *this;
+    }
+    Vec<T> operator + (Vec<T> other) const {
+        Vec<T> tmp = *this;
+        return tmp += other;
+    }
+    Vec<T>& operator -= (Vec<T> other){
+        for(int it = 0; it < T; ++it)
+            a[it] -= other.a[it];
+        return *this;
+    }
+    Vec<T> operator - (Vec<T> other) const {
+        Vec<T> tmp = *this;
+        return tmp -= other;
+    }
+    Vec<T>& operator *= (float other){
+        for(int it = 0; it < T; ++it) 
+            a[it] *= other;
+        return *this;
+    }
+    Vec<T> operator * (float other) const {
+        Vec<T> tmp = *this;
+        return tmp *= other;
+    }
+    Vec<T>& operator /= (float other){
+        for(int it = 0; it < T; ++it) 
+            a[it] /= other;
+        return *this;
+    }
+    Vec<T> operator / (float other) const {
+        Vec<T> tmp = *this;
+        return tmp /= other;
+    }
+
+    float dist2() const {
+        float ans = 0;
+        for(int it = 0; it < T; ++it)
+            ans += a[it] * a[it];
+        return ans;
+    }
+    float dist() const {return std::sqrt(dist2());}
+
+    Vec<T> normalize() const {
+        return (*this) / dist();
+    }
+
+    float dot(Vec<T> other) const {
+        float ans = 0;
+        for(int it = 0; it < T; ++it)
+            ans += a[it] * other.a[it];
+        return ans;
+    }
+
+    float* data(){return a.data();}
+
+    float& x() requires (T >= 1) {return a[0];}
+    float& y() requires (T >= 2) {return a[1];}
+    float& z() requires (T >= 3) {return a[2];}
+    float& w() requires (T >= 4) {return a[3];}
+};
+
+using Vec2 = Vec<2>;
+using Vec3 = Vec<3>;
+using Vec4 = Vec<4>;
+
+#endif
