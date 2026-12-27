@@ -24,9 +24,10 @@ Done:
 - Make infinite terrain generation, with lazy chunk loading.
 - Optimization 3: added frustum culling, improved fps from 250 to 500.
 - I don't think adding more optimizations work here. Just drawing the thing takes 500FPS.
-- Next: full frustum culling
+- Added: full frustum culling.
 
 To do next:
+- Add player interaction, like breaking block and placing block.
+- Add normal world generation, which is a lot of things.
 - Refactor the code (IP)
-- Basic optimizations things.
 - Make elaborate lighting.

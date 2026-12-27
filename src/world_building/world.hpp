@@ -1,7 +1,8 @@
 #ifndef WORLD_HPP
 #define WORLD_HPP
 
-#include "entity/entity.hpp"
+#include "frustum_culling.hpp"
+#include "entity/player.hpp"
 #include "chunk_mesh.hpp"
 #include "helper/rngesus.hpp"
 #include <map>
@@ -60,33 +61,8 @@ struct World{
         return cur;
     }
 
-    bool can_render(std::pair<int, int> chunk_pos, Vec3 player_pos, Vec3 player_ray){
-        const float CHUNK_HEIGHT = 256.0f;
-        float minX = chunk_pos.first * 16.0f;
-        float maxX = minX + 16.0f;
-        float minZ = chunk_pos.second * 16.0f;
-        float maxZ = minZ + 16.0f;
-        float minY = 0;
-        float maxY = CHUNK_HEIGHT;
-
-        // maximize dot product
-        float bestX = (player_ray.a[0] >= 0) ? maxX : minX;
-        float bestY = (player_ray.a[1] >= 0) ? maxY : minY;
-        float bestZ = (player_ray.a[2] >= 0) ? maxZ : minZ;
-        
-        Vec3 lmao{{bestX, bestY, bestZ}};
-
-        return (lmao - player_pos).dot(player_ray) >= 0;
-    }
-
-    std::vector<Mesh> get_meshes_radius(App &app_data, Entity player, int r){
+    std::vector<Mesh> get_meshes_radius(App &app_data, Player player, int r){
         std::pair<int,int> chunk_pos = get_chunk(player.x, player.z);
-        Vec3 player_pos{{player.x, player.y, player.z}};
-
-        float sy = std::sin(player.yaw), cy = std::cos(player.yaw);
-        float sp = std::sin(player.pitch), cp = std::cos(player.pitch);
-        Vec3 player_ray{{sy * cp, sp, cy * cp}};
-
         std::pair<int, int> super_chunk_pos = get_chunk(chunk_pos.first, chunk_pos.second);
         int _r = (r + 15) / 16;
         std::vector<std::pair<int,int>> bruh;
@@ -118,7 +94,7 @@ struct World{
             int idx = super_cur_x * m + super_cur_y;
             
             FakeMap<ChunkMesh>* cur = son_mex[idx];
-            if (!can_render(cur_chunk, player_pos, player_ray))
+            if (!FrustumCulling::can_render(cur_chunk, player))
                 continue;
 
             int _x = cur_chunk.first & 15, _z = cur_chunk.second & 15;

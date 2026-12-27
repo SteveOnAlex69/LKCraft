@@ -4,6 +4,7 @@
 #include "entity.hpp"
 
 struct Player: public Entity{
+    float fov = 1;
 
     Player(): Entity(){}
     Player(float _x, float _y, float _z, float _yaw, float _pitch): 

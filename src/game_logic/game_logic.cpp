@@ -16,10 +16,9 @@ const float SENSITIVITY = 0.005;
 // {x, y, z, yaw, pitch}
 Player player;
 World world;
-float fov = 1;
 
 void GameLogic::start_game(App &app_data){
-    player = Player{0, 69, 0, 0, 0};
+    player = Player(0, 69, 0, 0, 0);
 
     glfwSetInputMode(app_data.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -72,9 +71,9 @@ void processInput(App &app_data, unsigned int delta){
 
         
     if (glfwGetKey(window, GLFW_KEY_O) == GLFW_PRESS)
-        fov /= std::exp(0.001 * delta);
+        player.fov /= std::exp(0.001 * delta);
     if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS)
-        fov *= std::exp(0.001 * delta);
+        player.fov *= std::exp(0.001 * delta);
 
     handle_mouse(window);
     player.clip();
@@ -89,14 +88,13 @@ void draw_mesh(App &app_data){
     Matrix4 bruh{{
         1, 0, 0, 0,
         0, 1, 0, 0,
-        0, 0, fov, 0,
+        0, 0, player.fov, 0,
         0, 0, 0, 1,
     }};
     Matrix4 mat = bruh * player.get_extrinsic_matrix();
     arr.push_back(std::make_pair("transform", mat));
 
     meth = world.get_meshes_radius(app_data, player, 12);
-
     MeshDrawer::draw(app_data, meth, arr);
 }
 
