@@ -4,11 +4,16 @@
 #include "entity.hpp"
 
 struct Player: public Entity{
-    float fov = 1;
+    float fovX = 1, fovY = 1;
 
     Player(): Entity(){}
     Player(float _x, float _y, float _z, float _yaw, float _pitch): 
         Entity(_x, _y, _z, _yaw, _pitch){}
+
+    void scale_up_fov(float v){
+        fovX *= v;
+        fovY *= v;
+    }
 
     // how should the outside world transform wrt the player
     Matrix4 get_extrinsic_matrix(){
@@ -35,7 +40,14 @@ struct Player: public Entity{
             0, 0, 0, 1
         }};
 
-        Matrix4 ans = rotate_pitch * rotate_yaw * translation;
+        Matrix4 sweet_fox{{
+            1 / fovX, 0, 0, 0,
+            0, 1 / fovY, 0, 0,
+            0, 0, 1, 0,
+            0, 0, 0, 1
+        }};
+
+        Matrix4 ans = sweet_fox * rotate_pitch * rotate_yaw * translation;
         return ans;
     }
 };

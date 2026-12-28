@@ -19,6 +19,7 @@ World world;
 
 void GameLogic::start_game(App &app_data){
     player = Player(0, 69, 0, 0, 0);
+    player.fovX = sqrt((float) app_data.WIDTH / app_data.HEIGHT);
 
     glfwSetInputMode(app_data.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
 
@@ -71,9 +72,9 @@ void processInput(App &app_data, unsigned int delta){
 
         
     if (glfwGetKey(window, GLFW_KEY_O) == GLFW_PRESS)
-        player.fov /= std::exp(0.001 * delta);
+        player.scale_up_fov(std::exp(-0.001 * delta));
     if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS)
-        player.fov *= std::exp(0.001 * delta);
+        player.scale_up_fov(std::exp(0.001 * delta));
 
     handle_mouse(window);
     player.clip();
@@ -85,13 +86,7 @@ unsigned int total_delta = 0;
 void draw_mesh(App &app_data){
     std::vector<std::pair<std::string, Matrix4>> arr;
 
-    Matrix4 bruh{{
-        1, 0, 0, 0,
-        0, 1, 0, 0,
-        0, 0, player.fov, 0,
-        0, 0, 0, 1,
-    }};
-    Matrix4 mat = bruh * player.get_extrinsic_matrix();
+    Matrix4 mat = player.get_extrinsic_matrix();
     arr.push_back(std::make_pair("transform", mat));
 
     meth = world.get_meshes_radius(app_data, player, 12);

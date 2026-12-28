@@ -36,7 +36,7 @@ namespace FrustumCulling{
     bool is_not_up(std::pair<int,int> chunk_pos, Player player){
         // rotate down then cull behind
         Vec3 player_pos{{player.x, player.y, player.z}};
-        float p = player.pitch - (LKMath::PI / 2 - std::atan(player.fov));
+        float p = player.pitch - (LKMath::PI / 2 - std::atan(player.fovY));
 
         float sy = std::sin(player.yaw), cy = std::cos(player.yaw);
         float sp = std::sin(p), cp = std::cos(p);
@@ -47,7 +47,7 @@ namespace FrustumCulling{
     bool is_not_down(std::pair<int,int> chunk_pos, Player player){
         // rotate up then cull behind
         Vec3 player_pos{{player.x, player.y, player.z}};
-        float p = player.pitch + (LKMath::PI / 2 - std::atan(player.fov));
+        float p = player.pitch + (LKMath::PI / 2 - std::atan(player.fovY));
 
         float sy = std::sin(player.yaw), cy = std::cos(player.yaw);
         float sp = std::sin(p), cp = std::cos(p);
@@ -63,7 +63,7 @@ namespace FrustumCulling{
         float sp = std::sin(p), cp = std::cos(p);
         Vec3 ray{{sy * cp, sp, cy * cp}};
         Vec3 R{{cy, 0, -sy}};
-        Vec3 normal = (ray * player.fov + R);
+        Vec3 normal = (ray * player.fovX + R);
         return half_space_culling(chunk_pos, player_pos, normal);
     }
     bool is_not_right(std::pair<int,int> chunk_pos, Player player){
@@ -74,7 +74,7 @@ namespace FrustumCulling{
         float sp = std::sin(p), cp = std::cos(p);
         Vec3 ray{{sy * cp, sp, cy * cp}};
         Vec3 L{{-cy, 0, sy}};
-        Vec3 normal = (ray * player.fov + L);
+        Vec3 normal = (ray * player.fovX + L);
         return half_space_culling(chunk_pos, player_pos, normal);
     }
     bool can_render(std::pair<int, int> chunk_pos, Player player){

@@ -40,6 +40,24 @@ private:
     }
 };
 
+
+
+template<unsigned int T1, unsigned int T2> 
+std::ostream& operator << (std::ostream& os, Matrix<T1, T2> a){
+    os << "(";
+    for(int i = 0; i < T1; ++i){
+        os << "(";
+        for(int j = 0; j < T2; ++j) {
+            os << a.a[i * T2 + j];
+            if (j + 1 < T2) os << ", ";
+        }
+        os << ")";
+        if (i + 1 < T1) os << ", ";
+    }
+    os << ")";
+    return os;
+}
+
 using Matrix3 = Matrix<3, 3>;
 using Matrix4 = Matrix<4, 4>;
 

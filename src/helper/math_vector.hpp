@@ -80,6 +80,15 @@ struct Vec{
     float& w() requires (T >= 4) {return a[3];}
 };
 
+
+template<unsigned int T> 
+std::ostream& operator << (std::ostream& os, Vec<T> a){
+    os << "(";
+    for(int i = 0; i + 1 < T; ++i) os << a.a[i] << ", ";
+    os << a.a[T - 1] << ")";
+    return os;
+}
+
 using Vec2 = Vec<2>;
 using Vec3 = Vec<3>;
 using Vec4 = Vec<4>;
