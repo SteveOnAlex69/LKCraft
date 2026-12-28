@@ -22,27 +22,50 @@ struct World{
         if (x >= 0) return (int) x / 16;
         return -ceil(-x / 16);
     }
+    int get_chunk(int x){
+        if (x >= 0) return x / 16;
+        return (x - 15) / 16;
+    }
 
     std::pair<int,int> get_chunk(float x, float z){
         return std::make_pair(get_chunk(x), get_chunk(z));
+    }
+
+    std::pair<int,int> get_chunk(int x, int z){
+        return std::make_pair(get_chunk(x), get_chunk(z));
+    }
+
+    std::pair<int,int> get_chunk(std::pair<int, int> p){
+        return get_chunk(p.first, p.second);
     }
 
     void set_lazy_factor(float lazy){
         lazy_factor = lazy;
     }
     
-    // void set_block(int x, int y, int z, Block bl){
-    //     std::pair<int,int> chunk_pos = get_chunk(x, z);
-    //     if (!mp.count(chunk_pos))
-    //         generate_chunk(chunk_pos);
-    //     mp[chunk_pos] -> set_block(x - chunk_pos.first * 16, y, z - chunk_pos.second * 16, bl);
-    // }
-    // Block get_block(int x, int y, int z){
-    //     std::pair<int,int> chunk_pos = get_chunk(x, z);
-    //     if (!mp.count(chunk_pos))
-    //         return AIR;
-    //     return mp[chunk_pos] -> get_block(x - chunk_pos.first * 16, y, z - chunk_pos.second * 16);
-    // }
+    void set_block(int x, int y, int z, Block bl){
+        std::pair<int,int> chunk_pos = get_chunk(x, z);
+        std::pair<int,int> super_chunk_pos = get_chunk(chunk_pos);
+        FakeMap<ChunkMesh> &cur = mp[super_chunk_pos];
+
+        if (cur.get(chunk_pos.first & 15, chunk_pos.second & 15) == nullptr){
+            cur.set(chunk_pos.first & 15, chunk_pos.second & 15, generate_chunk(chunk_pos));
+        }
+
+        cur.get(chunk_pos.first & 15, chunk_pos.second & 15) 
+            -> set_block(x & 15, y, z & 15, bl);
+    }
+    Block get_block(int x, int y, int z){
+        std::pair<int,int> chunk_pos = get_chunk(x, z);
+        std::pair<int,int> super_chunk_pos = get_chunk(chunk_pos);
+        FakeMap<ChunkMesh> &cur = mp[super_chunk_pos];
+
+        if (cur.get(chunk_pos.first & 15, chunk_pos.second & 15) == nullptr)
+            return AIR;
+
+        return cur.get(chunk_pos.first & 15, chunk_pos.second & 15) 
+            -> get_block(x & 15, y, z & 15);
+    }
 
     ChunkMesh* generate_chunk(std::pair<int,int> chunk_pos){
         auto cur = new ChunkMesh(chunk_pos);

@@ -2,6 +2,7 @@
 #define MATH_FUNCTIONS_ONCE
 
 #include <cmath>
+#include <utility>
 
 namespace LKMath{
     const float PI = std::acos(-1);
@@ -15,6 +16,18 @@ namespace LKMath{
         float distance = (x - l) / (r - l);
         return u + (v - u) * distance;
     }
+
+    // relative or absolute error < -1e6
+
+    const float EPS = 1 / 1e6;
+    bool equals(float a, float b){
+        return abs(a - b) / std::max({abs(a), abs(b), 1.0f}) <= EPS;   
+    }
+}
+
+template<class T1, class T2> 
+std::ostream& operator << (std::ostream& os, std::pair<T1, T2> p){
+    return os << "(" << p.first << ", " << p.second << ")";
 }
 
 #endif

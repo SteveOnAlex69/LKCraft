@@ -37,6 +37,8 @@ int main()
     unsigned accumulated_delta = 0;
     unsigned int frame_cnt = 0;
     while(!glfwWindowShouldClose(app_data.window)){
+        glfwPollEvents();    
+
         clock_t cur_frame = clock();
         unsigned int delta = cur_frame - last_frame;
         last_frame = cur_frame;
@@ -47,7 +49,6 @@ int main()
         GameLogic::each_frame(app_data, delta);
 
         glfwSwapBuffers(app_data.window);
-        glfwPollEvents();    
 
         if (accumulated_delta >= 1000){
             std::cout << "FPS = " << frame_cnt << std::endl;

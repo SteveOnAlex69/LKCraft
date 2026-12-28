@@ -25,9 +25,11 @@ Done:
 - Optimization 3: added frustum culling, improved fps from 250 to 500.
 - I don't think adding more optimizations work here. Just drawing the thing takes 500FPS.
 - Added: full frustum culling.
+- Added: breaking block.
 
 To do next:
+- Refactor the code (IP)
+- Adding gui
 - Add player interaction, like breaking block and placing block.
 - Add normal world generation, which is a lot of things.
-- Refactor the code (IP)
 - Make elaborate lighting.
