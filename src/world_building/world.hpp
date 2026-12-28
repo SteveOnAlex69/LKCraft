@@ -18,20 +18,20 @@ struct World{
     // super chunk
     std::map<std::pair<int,int>, FakeMap<ChunkMesh>> mp;
 
-    int get_chunk(float x){
+    int get_chunk(float x) const{
         if (x >= 0) return (int) x / 16;
         return -ceil(-x / 16);
     }
-    int get_chunk(int x){
+    int get_chunk(int x) const{
         if (x >= 0) return x / 16;
         return (x - 15) / 16;
     }
 
-    std::pair<int,int> get_chunk(float x, float z){
+    std::pair<int,int> get_chunk(float x, float z) const {
         return std::make_pair(get_chunk(x), get_chunk(z));
     }
 
-    std::pair<int,int> get_chunk(int x, int z){
+    std::pair<int,int> get_chunk(int x, int z) const{
         return std::make_pair(get_chunk(x), get_chunk(z));
     }
 
@@ -55,7 +55,7 @@ struct World{
         cur.get(chunk_pos.first & 15, chunk_pos.second & 15) 
             -> set_block(x & 15, y, z & 15, bl);
     }
-    Block get_block(int x, int y, int z){
+    Block get_block(int x, int y, int z) {
         std::pair<int,int> chunk_pos = get_chunk(x, z);
         std::pair<int,int> super_chunk_pos = get_chunk(chunk_pos);
         FakeMap<ChunkMesh> &cur = mp[super_chunk_pos];

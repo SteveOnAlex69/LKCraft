@@ -16,7 +16,7 @@ struct Player: public Entity{
     }
 
     // how should the outside world transform wrt the player
-    Matrix4 get_extrinsic_matrix(){
+    Matrix4 get_extrinsic_matrix() const {
         Matrix4 translation{{
             1, 0, 0, -x,
             0, 1, 0, -y,
