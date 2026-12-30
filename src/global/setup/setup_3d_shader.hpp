@@ -1,11 +1,11 @@
-#ifndef SETUP_SHADER_ONCE
-#define SETUP_SHADER_ONCE
+#ifndef SETUP_3D_SHADER_ONCE
+#define SETUP_3D_SHADER_ONCE
 
 #include <glad/gl.h>
 #include <GLFW/glfw3.h>
 #include "../app.hpp"
 
-namespace SetupShader{
+namespace Setup3DShader{
     unsigned int setup(App &app_data);
 }
 

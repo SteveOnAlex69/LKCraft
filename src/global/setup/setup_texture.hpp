@@ -6,7 +6,7 @@
 #include "../app.hpp"
 
 namespace SetupTexture{
-    unsigned int setup(App& app_data);
+    unsigned int loadTexture(const char* path);
 }
 
 #endif

@@ -11,19 +11,20 @@ struct App{
     const unsigned int WIDTH = 1200;
     const unsigned int HEIGHT = 800;
     GLFWwindow* window;
-    unsigned int defaultShader;
+    unsigned int shader3D, shader2D;
 
     const unsigned int ATLAS_HEIGHT = 8;
     const unsigned int ATLAS_WIDTH = 8;
     const unsigned int TEXTURE_SIZE = 16;
-    unsigned int atlas;
+    unsigned int atlas, gui_atlas;
 
     App(){
         window = nullptr;
-        defaultShader = 0;
-        atlas = 0;
+        shader3D = shader2D = 0;
+        atlas = gui_atlas = 0;
     }
 
+    // just assume everyone get the same atlas
     std::pair<float, float> get_UV(int texture, int corner){
         int dx = texture % ATLAS_WIDTH;
         int dy = texture / ATLAS_WIDTH;

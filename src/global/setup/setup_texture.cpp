@@ -4,7 +4,7 @@
 #include "setup_texture.hpp"
 #include <string>
 
-unsigned int loadTexture(const char* path) {
+unsigned int SetupTexture::loadTexture(const char* path) {
     unsigned int texID = 0;
     glGenTextures(1, &texID);
     glBindTexture(GL_TEXTURE_2D, texID);
@@ -25,9 +25,4 @@ unsigned int loadTexture(const char* path) {
     }
     
     return texID;
-}
-
-unsigned int SetupTexture::setup(App& app_data){
-    std::string path = std::string(PROJECT_DIR) + "/resource/atlas.png";
-    return loadTexture(path.c_str());
 }

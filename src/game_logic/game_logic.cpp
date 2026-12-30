@@ -1,8 +1,10 @@
 #include "game_logic.hpp"
 #include "mesh/mesh.hpp"
-#include "global/mesh_draw.hpp"
+#include "mesh_draw/3d_draw.hpp"
+#include "mesh_draw/2d_draw.hpp"
 #include "helper/math_matrix.hpp"
 #include "world_building/world.hpp"
+#include "gui/gui.hpp"
 #include "entity/player.hpp"
 #include "block_in_sight.hpp"
 
@@ -16,6 +18,7 @@ const float MOVING_SPEED = 0.01;
 const float SENSITIVITY = 0.005;
 // {x, y, z, yaw, pitch}
 Player player;
+Gui gui;
 World world;
 
 void GameLogic::start_game(App &app_data){
@@ -109,6 +112,8 @@ void draw_mesh(App &app_data){
 
     meth = world.get_meshes_radius(app_data, player, 12);
     MeshDrawer::draw(app_data, meth, arr);
+
+    GuiDrawer::draw(app_data, gui.produce_gui_mesh(app_data, player));
 }
 
 void GameLogic::each_frame(App &app_data, unsigned int delta){

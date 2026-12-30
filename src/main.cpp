@@ -19,12 +19,15 @@ int main()
 
     App app_data;
     if(SetupGLFW::setup(app_data)) assert(false);
-    unsigned shader = SetupShader::setup(app_data);
-    if (shader == 0) return -1;
-    app_data.defaultShader = shader;
-
-    unsigned atlas = SetupTexture::setup(app_data);
-    app_data.atlas = atlas;
+    app_data.shader3D = Setup3DShader::setup(app_data);
+    if (app_data.shader3D == 0) return -1;
+    app_data.shader2D = Setup2DShader::setup(app_data);
+    if (app_data.shader2D == 0) return -1;
+    
+    std::string block_texture_path = std::string(PROJECT_DIR) + "/resource/atlas.png";
+    app_data.atlas = SetupTexture::loadTexture(block_texture_path.c_str());
+    std::string gui_texture_path = std::string(PROJECT_DIR) + "/resource/gui_atlas.png";
+    app_data.gui_atlas = SetupTexture::loadTexture(gui_texture_path.c_str());
     
     glEnable(GL_DEPTH_TEST);
     glEnable(GL_CULL_FACE);
