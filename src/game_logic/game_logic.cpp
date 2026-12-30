@@ -96,9 +96,28 @@ void processInput(App &app_data, unsigned int delta){
     if (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS)
         player.scale_up_fov(std::exp(0.001 * delta));
 
+    
+
+    for(int it = 1; it <= 9; ++it){
+        if (glfwGetKey(window, GLFW_KEY_0 + it) == GLFW_PRESS){
+            player.switch_to_slot(it - 1);
+            break;
+        }
+    }
+
     handle_mouse_movement(window);
     player.clip();
     handle_mouse_click(app_data, delta);
+}
+
+void GameLogic::on_scroll(GLFWwindow* window, double xoffset, double yoffset){
+    if (LKMath::equals(yoffset, 0)) return;
+    if (yoffset > 0){
+        player.front_scroll();
+    }
+    else if (yoffset < 0){
+        player.back_scroll();
+    }
 }
 
 std::vector<Mesh> meth;

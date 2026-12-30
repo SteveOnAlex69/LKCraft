@@ -19,6 +19,7 @@ int main()
 
     App app_data;
     if(SetupGLFW::setup(app_data)) assert(false);
+    glfwSetScrollCallback(app_data.window, GameLogic::on_scroll);
     app_data.shader3D = Setup3DShader::setup(app_data);
     if (app_data.shader3D == 0) return -1;
     app_data.shader2D = Setup2DShader::setup(app_data);

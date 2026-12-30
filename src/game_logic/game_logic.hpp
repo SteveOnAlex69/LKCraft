@@ -8,6 +8,8 @@
 namespace GameLogic{
     void start_game(App &app_data);
     void each_frame(App &app_data, unsigned int delta);
+    void on_scroll(GLFWwindow* window, double xoffset, double yoffset);
 }
+
 
 #endif

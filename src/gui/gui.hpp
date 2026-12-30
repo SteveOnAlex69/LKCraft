@@ -36,7 +36,7 @@ struct Gui{
         return ans;
     }
 
-    Mesh produce_hotbar(App& app_data){
+    Mesh produce_hotbar(App& app_data, Player player){
         const float SLOT_SIZE = 100.0f;
         const float LIFT = 16.0f;
         
@@ -46,15 +46,18 @@ struct Gui{
         
         Vec2 vertical_offset{{0, -1 + LIFT / app_data.HEIGHT}};
         Vec2 sz{{SLOT_SIZE / app_data.WIDTH, SLOT_SIZE / app_data.HEIGHT}};
-        for(int it = 0; it < 9; ++it){
-            Vec2 pos = vertical_offset - Vec2{{sz.x() * (4.5f - it), 0}};
+
+        for(int it = 0; it < player.HOTBAR_SLOT; ++it){
+            Vec2 pos = vertical_offset - Vec2{{sz.x() * (0.5f * player.HOTBAR_SLOT - it), 0}};
             for(int mask = 0; mask < 4; ++mask){
                 float x = pos.x(), y = pos.y();
                 if (mask % 2) x += sz.x();
                 if (mask % 4 >= 2) y += sz.y();
                 vertices.push_back(x); vertices.push_back(y);
 
-                std::pair<float, float> p = app_data.get_UV(1, mask);
+                int cur_tex = 1;
+                if (it == player.get_holding_slot()) cur_tex++;
+                std::pair<float, float> p = app_data.get_UV(cur_tex, mask);
                 vertices.push_back(p.first);
                 vertices.push_back(p.second);
             }
@@ -76,7 +79,7 @@ struct Gui{
     std::vector<Mesh> produce_gui_mesh(App& app_data, Player player){
         std::vector<Mesh> ans;
         ans.push_back(produce_cross(app_data));
-        ans.push_back(produce_hotbar(app_data));
+        ans.push_back(produce_hotbar(app_data, player));
         return ans;
     }  
 };
