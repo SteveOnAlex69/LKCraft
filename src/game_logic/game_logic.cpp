@@ -19,7 +19,7 @@ Player player;
 World world;
 
 void GameLogic::start_game(App &app_data){
-    player = Player(0, 3, 0, 0, 0);
+    player = Player(0, 69, 0, 0, 0);
     player.fovX = sqrt((float) app_data.WIDTH / app_data.HEIGHT);
 
     glfwSetInputMode(app_data.window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
@@ -29,10 +29,6 @@ void GameLogic::start_game(App &app_data){
     }
 
     glClearColor(0.6f, 0.8f, 1.0f, 1.0f);
-
-    for(int x = 1; x <= 13; ++x) 
-    for(int y = 0; y <= 3; ++y) 
-        world.set_block(x, y, 0, (Block) x);
 }
 
 

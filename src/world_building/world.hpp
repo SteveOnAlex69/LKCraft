@@ -1,10 +1,11 @@
-#ifndef WORLD_HPP
-#define WORLD_HPP
+#ifndef WORLD_ONCE
+#define WORLD_ONCE
 
 #include "frustum_culling.hpp"
 #include "entity/player.hpp"
 #include "chunk_mesh.hpp"
 #include "helper/rngesus.hpp"
+#include "world_generation.hpp"
 #include <map>
 #include <algorithm>
 
@@ -49,7 +50,7 @@ struct World{
         FakeMap<ChunkMesh> &cur = mp[super_chunk_pos];
 
         if (cur.get(chunk_pos.first & 15, chunk_pos.second & 15) == nullptr){
-            cur.set(chunk_pos.first & 15, chunk_pos.second & 15, generate_chunk(chunk_pos));
+            cur.set(chunk_pos.first & 15, chunk_pos.second & 15, WorldGeneration::generate_chunk(chunk_pos));
         }
 
         cur.get(chunk_pos.first & 15, chunk_pos.second & 15) 
@@ -65,24 +66,6 @@ struct World{
 
         return cur.get(chunk_pos.first & 15, chunk_pos.second & 15) 
             -> get_block(x & 15, y, z & 15);
-    }
-
-    ChunkMesh* generate_chunk(std::pair<int,int> chunk_pos){
-        auto cur = new ChunkMesh(chunk_pos);
-        return cur;
-
-        for(int x = 0; x < 16; ++x)
-        for(int z = 0; z < 16; ++z){
-            int lim = x + z + 30;
-            for(int y = 0; y < lim - 3; ++y)
-                cur -> set_block(x, y, z, STONE); 
-            for(int y = lim - 3; y < lim - 1; ++y)
-                cur -> set_block(x, y, z, DIRT);
-            for(int y = lim - 1; y < lim; ++y)
-                cur -> set_block(x, y, z, GRASS);
-        }
-        
-        return cur;
     }
 
     std::vector<Mesh> get_meshes_radius(App &app_data, Player player, int r){
@@ -126,7 +109,7 @@ struct World{
             if (accept_generate && cur -> get(_x, _z) == nullptr){
                 dirty_chunk++;
                 accept_generate = Rngesus::randFloat(0, 1) <= lazy_factor - dirty_chunk;
-                cur -> set(_x, _z, generate_chunk(mf));
+                cur -> set(_x, _z, WorldGeneration::generate_chunk(mf));
             }
             if (cur -> get(_x, _z) != nullptr)
                 ans.push_back(cur -> get(_x, _z) -> get_mesh(app_data));

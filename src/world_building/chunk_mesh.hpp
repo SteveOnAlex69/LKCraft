@@ -1,5 +1,5 @@
-#ifndef CHUNK_MESH_HPP
-#define CHUNK_MESH_HPP
+#ifndef CHUNK_MESH_ONCE
+#define CHUNK_MESH_ONCE
 
 #include "global/app.hpp"
 #include "chunk.hpp"

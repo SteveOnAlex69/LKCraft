@@ -1,5 +1,5 @@
-#ifndef CHUNK_HPP
-#define CHUNK_HPP
+#ifndef CHUNK_ONCE
+#define CHUNK_ONCE
 
 #include "global/block_info.hpp"
 #include "global/face.hpp"

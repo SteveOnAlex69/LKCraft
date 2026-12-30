@@ -23,6 +23,10 @@ namespace LKMath{
     bool equals(float a, float b){
         return abs(a - b) / std::max({abs(a), abs(b), 1.0f}) <= EPS;   
     }
+
+    float lerp(float a, float b, float t){
+        return a * (1 - t) + b * t;
+    }
 }
 
 template<class T1, class T2> 
