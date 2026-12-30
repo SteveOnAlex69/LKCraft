@@ -13,8 +13,8 @@ struct App{
     GLFWwindow* window;
     unsigned int defaultShader;
 
-    const unsigned int ATLAS_HEIGHT = 1;
-    const unsigned int ATLAS_WIDTH = 5;
+    const unsigned int ATLAS_HEIGHT = 8;
+    const unsigned int ATLAS_WIDTH = 8;
     const unsigned int TEXTURE_SIZE = 16;
     unsigned int atlas;
 
@@ -34,6 +34,7 @@ struct App{
 
         float ansx = (float) dx / TEXTURE_SIZE / ATLAS_WIDTH;
         float ansy = (float) dy / TEXTURE_SIZE / ATLAS_HEIGHT;
+
         return std::make_pair(ansx, ansy);
     }
 };

@@ -69,6 +69,7 @@ struct World{
 
     ChunkMesh* generate_chunk(std::pair<int,int> chunk_pos){
         auto cur = new ChunkMesh(chunk_pos);
+        return cur;
 
         for(int x = 0; x < 16; ++x)
         for(int z = 0; z < 16; ++z){
