@@ -2,7 +2,7 @@
 #define BLOCKINSIGHT_ONCE
 
 #include <vector>
-#include "global/face.hpp"
+#include "block/face.hpp"
 #include "entity/player.hpp"
 #include "world_building/world.hpp"
 #include "helper/math_functions.hpp"

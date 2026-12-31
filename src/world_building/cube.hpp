@@ -7,8 +7,7 @@
 #include "global/app.hpp"
 #include "helper/math_matrix.hpp"
 #include "helper/math_functions.hpp"
-#include "global/block_info.hpp"
-#include "global/face.hpp"
+#include "block/block_info.hpp"
 
 namespace DrawingCube{
     float get_face_lighting(int x, int y, int z, Face face){

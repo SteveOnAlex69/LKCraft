@@ -1,8 +1,7 @@
 #ifndef CHUNK_ONCE
 #define CHUNK_ONCE
 
-#include "global/block_info.hpp"
-#include "global/face.hpp"
+#include "block/block_info.hpp"
 #include <vector>
 
 // consist of 16 x 256 x 16 blocks

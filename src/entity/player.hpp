@@ -2,13 +2,18 @@
 #define PLAYER_ONCE
 
 #include "entity.hpp"
+#include "item/item.hpp"
+#include <cassert>
 
 struct Player: public Entity{
     static const int HOTBAR_SLOT = 9;
+    static const int INVENTORY_ROW = 4;
 
     float fovX = 1, fovY = 1;
     int holding_slot = 0;
     std::pair<int, Vec3> looking_block = std::make_pair(-1, Vec3{{0, 0, 0}});
+
+    Item inventory[HOTBAR_SLOT * INVENTORY_ROW];
 
     Player(): Entity(){
     }
@@ -72,6 +77,16 @@ struct Player: public Entity{
     }
 
     int get_holding_slot(){return holding_slot;}
+
+    void set_inventory_slot(int slot, Item item){
+        assert(slot >= 0 && slot < INVENTORY_ROW * HOTBAR_SLOT && "Slot out of bound");
+        inventory[slot] = item;
+    }
+
+    Item get_inventory_slot(int slot){
+        assert(slot >= 0 && slot < INVENTORY_ROW * HOTBAR_SLOT && "Slot out of bound");
+        return inventory[slot];
+    }
 };
 
 #endif
