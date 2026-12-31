@@ -134,6 +134,7 @@ struct Gui{
                         UV.push_back(p.first);
                         UV.push_back(p.second);
 
+                        //UV.push_back(FaceInfo::face_color[f]);
                         if (f == 1) UV.push_back(0.4);
                         if (f == 3) UV.push_back(1);
                         if (f == 5) UV.push_back(0.7);

@@ -22,7 +22,7 @@ namespace DrawingCube{
         
         Vec3 norm = FaceInfo::get_normal(face);
         value = norm.dot(diff);
-        value = LKMath::remap(value, -1, 1, 0.5, 1.0);
+        value = LKMath::remap(value, -1, 1, 0.3, 1.0);
         return value;
     }
 
