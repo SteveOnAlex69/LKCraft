@@ -70,7 +70,6 @@ void handle_mouse_click(App& app_data, unsigned int delta){
     else{
         delta_left = 250;
     }
-
     
     static unsigned int delta_right = 250;
     if (glfwGetMouseButton(app_data.window, GLFW_MOUSE_BUTTON_RIGHT) == GLFW_PRESS){

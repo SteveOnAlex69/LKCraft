@@ -2,7 +2,9 @@
 #include <cassert>
 #include <iostream> 
 
-raw_mesh::raw_mesh(std::vector<unsigned int> order){
+raw_mesh::raw_mesh(std::vector<unsigned int> order, unsigned int sh, unsigned int tex){
+    shader_program = sh;
+    texture = tex;
     //assert(vertices.size() % 3 == 0 && "The number of float passed in Mesh::Mesh must be divisible by 3\n");
     assert(order.size() % 3 == 0 && "The number of triangle passed in Mesh::Mesh must be divisible by 3\n");
 

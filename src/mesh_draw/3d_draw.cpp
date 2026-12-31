@@ -2,20 +2,18 @@
 
 void MeshDrawer::draw(App& app_data, Mesh mesh, 
     std::vector<std::pair<std::string, Matrix4>> arr){ 
-    
     glUseProgram(app_data.shader3D);
-
     for(std::pair<std::string, Matrix4> i: arr){
         unsigned int loc = glGetUniformLocation(app_data.shader3D, i.first.c_str());;
         glUniformMatrix4fv(loc, 1, GL_TRUE, i.second.data());
     }
 
-    glBindVertexArray(mesh.VAO());
+    glBindVertexArray(mesh.get_VAO());
 
     glActiveTexture(GL_TEXTURE0);
-    glBindTexture(GL_TEXTURE_2D, app_data.atlas);
+    glBindTexture(GL_TEXTURE_2D, mesh.get_texture());
 
-    glDrawElements(GL_TRIANGLES, mesh.mesh_size(), GL_UNSIGNED_INT, 0);
+    glDrawElements(GL_TRIANGLES, mesh.get_mesh_size(), GL_UNSIGNED_INT, 0);
     glBindVertexArray(0);
 }
 
@@ -27,13 +25,13 @@ void MeshDrawer::draw(App& app_data, const std::vector<Mesh> &meshes,
         unsigned int loc = glGetUniformLocation(app_data.shader3D, i.first.c_str());;
         glUniformMatrix4fv(loc, 1, GL_TRUE, i.second.data());
     }
-    glBindTexture(GL_TEXTURE_2D, app_data.atlas);
-    glActiveTexture(GL_TEXTURE0);
 
     for(const auto &mesh: meshes){
-        glBindVertexArray(mesh.VAO());
-        glDrawElements(GL_TRIANGLES, mesh.mesh_size(), GL_UNSIGNED_INT, 0);
+        glBindTexture(GL_TEXTURE_2D, mesh.get_texture());
+        glActiveTexture(GL_TEXTURE0);
 
+        glBindVertexArray(mesh.get_VAO());
+        glDrawElements(GL_TRIANGLES, mesh.get_mesh_size(), GL_UNSIGNED_INT, 0);
     }
     glBindVertexArray(0);
 }

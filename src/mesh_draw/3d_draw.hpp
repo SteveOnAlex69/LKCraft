@@ -12,6 +12,7 @@
 #include <vector>
 #include <array>
 
+// we are guaranteed that we are using it for the 3d shader.
 namespace MeshDrawer{
     
     // assuming input to shader

@@ -26,7 +26,10 @@ Done:
 - I don't think adding more optimizations work here. Just drawing the thing takes 500FPS.
 - Added: full frustum culling.
 - Added: breaking block.
+- Added: placing block.
 - Added perlin noise generation.
+
+- Adding gui for block item.
 
 To do next:
 - Refactor the code (IP)

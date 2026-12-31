@@ -7,13 +7,14 @@
 #include <memory>
 
 struct raw_mesh{
+    unsigned int shader_program, texture;
     unsigned int VAO = 0, EBO = 0;
     std::vector<unsigned int> VBO;
     unsigned int mesh_size = 0;
     unsigned int mesh_vertices_cnt = 0;
     
     raw_mesh() = default;
-    raw_mesh(std::vector<unsigned int> order);
+    raw_mesh(std::vector<unsigned int> order, unsigned int sh, unsigned int tex = 0);
     void add_vbo(int info_sz, std::vector<float> vbo);
 private:
     void init_mesh(std::vector<unsigned int> order);
@@ -25,17 +26,18 @@ struct Mesh{
         son_mex = nullptr;
     }
 
-    Mesh(std::vector<unsigned int> order){
-        son_mex = std::make_shared<raw_mesh>(order);
+    Mesh(std::vector<unsigned int> order, unsigned int shader_program, unsigned int texture = 0){
+        son_mex = std::make_shared<raw_mesh>(order, shader_program, texture);
     }
 
     void add_vbo(int info_sz, std::vector<float> vbo){
         son_mex -> add_vbo(info_sz, vbo);
     }
 
-    unsigned int VAO() const {return son_mex -> VAO;}
-    unsigned int mesh_size() const {return son_mex -> mesh_size;}
-
+    unsigned int get_VAO() const {return son_mex -> VAO;}
+    unsigned int get_mesh_size() const {return son_mex -> mesh_size;}
+    unsigned int get_shader_program() const {return son_mex -> shader_program;}
+    unsigned int get_texture() const {return son_mex -> texture;}
 };
 
 

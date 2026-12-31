@@ -93,7 +93,7 @@ struct ChunkMesh{
             }   
         }
         
-        chunk_mesh = Mesh(order);
+        chunk_mesh = Mesh(order, app_data.shader3D, app_data.atlas);
         chunk_mesh.add_vbo(3, vertices);
         chunk_mesh.add_vbo(3, color);
     }

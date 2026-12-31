@@ -9,7 +9,6 @@ struct WorldGenBase{
 
     virtual ChunkMesh* generate_chunk(std::pair<int,int> chunk) = 0;    
     virtual ~WorldGenBase() = default; 
-
 };
 
 #endif

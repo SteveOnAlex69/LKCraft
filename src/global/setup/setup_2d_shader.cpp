@@ -16,12 +16,13 @@ namespace{
     unsigned int create_vertex_shader(App &app_data){
         const char *vertexShaderSource = 
             "#version 330 core\n"
-            "layout (location = 0) in vec4 aPos;\n"
-            "out vec2 vUV;\n"
+            "layout (location = 0) in vec2 aPos;\n"
+            "layout (location = 1) in vec3 aUV;\n"
+            "out vec3 vUV;\n"
             "void main()\n"
             "{\n"
             "   gl_Position = vec4(aPos.x, aPos.y, -1, 1);\n"
-            "   vUV = vec2(aPos.z, aPos.w);"
+            "   vUV = aUV;"
             "}\0"
         ;
 
@@ -42,15 +43,15 @@ namespace{
     unsigned int create_fragment_shader(App &app_data){
         const char *fragmentShaderSource = 
             "#version 330 core\n"
-            "in vec2 vUV;\n"
+            "in vec3 vUV;\n"
             "out vec4 FragColor;\n"
             "uniform sampler2D atlas;\n"
             "void main()\n"
             "{\n"
-            "   vec4 fc = texture(atlas, vUV);"
+            "   vec4 fc = texture(atlas, vec2(vUV.x, vUV.y));"
             "   if (fc.a < 0.1)"
             "       discard;"
-            "   FragColor = fc;\n"
+            "   FragColor = vec4(fc.x * vUV.z, fc.y * vUV.z, fc.z * vUV.z, fc.a);\n"
             "}\0"
         ;
         unsigned int fragmentShader;

@@ -58,7 +58,17 @@ std::ostream& operator << (std::ostream& os, Matrix<T1, T2> a){
     return os;
 }
 
+using Matrix2 = Matrix<2, 2>;
 using Matrix3 = Matrix<3, 3>;
 using Matrix4 = Matrix<4, 4>;
+
+// rotate counter clockwise
+inline Vec2 rotate(Vec2 fi, float angle){
+    float s = std::sin(angle), c = std::cos(angle);
+    return Matrix2{{
+        c, -s,
+        s, c
+    }} * fi;
+}
 
 #endif
