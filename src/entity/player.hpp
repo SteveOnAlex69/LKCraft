@@ -8,8 +8,10 @@ struct Player: public Entity{
 
     float fovX = 1, fovY = 1;
     int holding_slot = 0;
+    std::pair<int, Vec3> looking_block = std::make_pair(-1, Vec3{{0, 0, 0}});
 
-    Player(): Entity(){}
+    Player(): Entity(){
+    }
     Player(float _x, float _y, float _z, float _yaw, float _pitch): 
         Entity(_x, _y, _z, _yaw, _pitch){
     }

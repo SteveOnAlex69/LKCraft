@@ -111,8 +111,9 @@ struct World{
                 accept_generate = Rngesus::randFloat(0, 1) <= lazy_factor - dirty_chunk;
                 cur -> set(_x, _z, WorldGeneration::generate_chunk(mf));
             }
-            if (cur -> get(_x, _z) != nullptr)
-                ans.push_back(cur -> get(_x, _z) -> get_mesh(app_data));
+            if (cur -> get(_x, _z) != nullptr) {
+                ans.push_back(cur -> get(_x, _z) -> get_mesh(app_data, player));
+            }
         }
         return ans;
     }

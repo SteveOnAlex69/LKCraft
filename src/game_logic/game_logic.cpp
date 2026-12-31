@@ -40,9 +40,8 @@ void handle_mouse_click(App& app_data, unsigned int delta){
     if (glfwGetMouseButton(app_data.window, GLFW_MOUSE_BUTTON_LEFT) == GLFW_PRESS){
         if (delta_tot >= 250){
             delta_tot = 0;
-            std::pair<int, Vec3> looking = get_looking_at(player, world);
-            if (looking.first >= 0){
-                Vec3 pos = looking.second;
+            if (player.looking_block.first >= 0){
+                Vec3 pos = player.looking_block.second;
                 world.set_block(pos.x(), pos.y(), pos.z(), AIR);
             }
         }
@@ -131,7 +130,6 @@ void draw_mesh(App &app_data){
 
     meth = world.get_meshes_radius(app_data, player, 12);
     MeshDrawer::draw(app_data, meth, arr);
-
     GuiDrawer::draw(app_data, gui.produce_gui_mesh(app_data, player));
 }
 
@@ -139,6 +137,8 @@ void GameLogic::each_frame(App &app_data, unsigned int delta){
     total_delta += delta;
     // clearing the screen
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
+    player.looking_block = get_looking_at(player, world);
 
     // now draw
     processInput(app_data, delta);

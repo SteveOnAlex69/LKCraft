@@ -7,24 +7,48 @@
 namespace LKMath{
     const float PI = std::acos(-1);
 
-    float sigmoid(float x){
+    inline float sigmoid(float x){
         return 1.0f / (1.0f + std::exp(-x));
     }
 
     // remap from [l, r] to [u, v]
-    float remap(float x, float l, float r, float u, float v){
+    inline float remap(float x, float l, float r, float u, float v){
         float distance = (x - l) / (r - l);
         return u + (v - u) * distance;
     }
 
     // relative or absolute error < -1e6
 
-    const float EPS = 1 / 1e6;
-    bool equals(float a, float b){
+    const inline float EPS = 1 / 1e6;
+    inline bool equals(float a, float b){
         return abs(a - b) / std::max({abs(a), abs(b), 1.0f}) <= EPS;   
     }
 
-    float lerp(float a, float b, float t){
+    // return a > b
+    inline bool greaterThan(float a, float b){
+        if (equals(a, b)) return false;
+        return a > b;
+    }
+    // return a < b
+    inline bool lessThan(float a, float b){
+        if (equals(a, b)) return false;
+        return a < b;
+    }
+
+    inline bool greaterEqualThan(float a, float b){
+        if (equals(a, b)) return true;
+        return a > b;
+    }
+    inline bool lessEqualThan(float a, float b){
+        if (equals(a, b)) return true;
+        return a < b;
+    }
+
+    inline bool inClosedRange(float l, float r, float x){
+        return lessEqualThan(l, x) && lessEqualThan(x, r);
+    }
+
+    inline float lerp(float a, float b, float t){
         return a * (1 - t) + b * t;
     }
 }

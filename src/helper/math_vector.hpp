@@ -3,6 +3,7 @@
 
 #include <array>
 #include <cmath>
+#include "math_functions.hpp"
 
 template<unsigned int T>
 struct Vec{
@@ -78,6 +79,13 @@ struct Vec{
     float& y() requires (T >= 2) {return a[1];}
     float& z() requires (T >= 3) {return a[2];}
     float& w() requires (T >= 4) {return a[3];}
+
+    bool operator == (const Vec<T> &other) const{
+        for(int i = 0; i < T; ++i) 
+        if (!LKMath::equals(a[i], other.a[i]))
+            return false;
+        return true;
+    }
 };
 
 
