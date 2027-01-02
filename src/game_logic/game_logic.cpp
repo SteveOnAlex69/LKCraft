@@ -144,10 +144,10 @@ void processInput(App &app_data, unsigned int delta){
 
 void GameLogic::on_scroll(GLFWwindow* window, double xoffset, double yoffset){
     if (LKMath::equals(yoffset, 0)) return;
-    if (yoffset > 0){
+    if (yoffset < 0){
         player.front_scroll();
     }
-    else if (yoffset < 0){
+    else if (yoffset > 0){
         player.back_scroll();
     }
 }
@@ -159,10 +159,14 @@ void draw_mesh(App &app_data){
     std::vector<std::pair<std::string, Matrix4>> arr;
 
     Matrix4 mat = player.get_extrinsic_matrix();
-    arr.push_back(std::make_pair("transform", mat));
+    Vec4 ambienceColor = Vec4{{0.6f, 0.8f, 1.0f, -0.003f}};
+
+    if (world.get_block((int)player.x, std::floor(player.y), (int)player.z) == WATER){
+        ambienceColor = Vec4{{0.3f, 0.55f, 0.8f, -0.1f}};
+    }
 
     meth = world.get_meshes_radius(app_data, player, 12);
-    MeshDrawer::draw(app_data, meth, arr);
+    MeshDrawer::draw(app_data, meth, mat, ambienceColor);
     GuiDrawer::draw(app_data, gui.produce_gui_mesh(app_data, player));
 }
 

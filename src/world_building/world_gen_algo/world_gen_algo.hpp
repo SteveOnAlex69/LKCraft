@@ -91,7 +91,6 @@ struct PerlinNoise: public WorldGenBase{
     }
 
 private:
-
     float get_terrain(int x, int z){ // spits out a number
         float X1 = (float)x / 50, Z1 = (float)z / 50;
         

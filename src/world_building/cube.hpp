@@ -54,10 +54,12 @@ namespace DrawingCube{
         float face_lighting = get_face_lighting(x, y, z, face);
         int texId = BlockInfo::get_texture_id(block, face);
 
+        Vec3 dim = BlockInfo::get_block_dim(block);
+
         for(int idx = 0; idx <= 3; ++idx) {
-            vertices.push_back(x + GETBIT(v1[idx], 0));
-            vertices.push_back(y + GETBIT(v1[idx], 1));
-            vertices.push_back(z + GETBIT(v1[idx], 2));
+            vertices.push_back(x + GETBIT(v1[idx], 0) * dim.x());
+            vertices.push_back(y + GETBIT(v1[idx], 1) * dim.y());
+            vertices.push_back(z + GETBIT(v1[idx], 2) * dim.z());
             std::pair<float, float> cur_color = app_data.get_UV(texId, idx);
             vertices.push_back(cur_color.first);
             vertices.push_back(cur_color.second);

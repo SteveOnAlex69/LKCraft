@@ -30,6 +30,25 @@ namespace BlockInfo{
         16, 16, 16, 16, 16, 16, 1, // OAK LEAF
         17, 17, 17, 17, 17, 17, 1 // WATER
     };
+
+    Vec3 block_dim[] = {
+        Vec3{{1.0f, 1.0f, 1.0f}}, 
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}}, 
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}}, 
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}}, 
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 1.0f, 1.0f}},
+        Vec3{{1.0f, 0.75f, 1.0f}}
+    };
     std::pair<Block, float> block_alpha[] = {
         {AIR, 0.0f},
         {OAK_LEAF, 0.9f},
@@ -53,6 +72,10 @@ namespace BlockInfo{
             assert(false && "Block doesn't exist"); 
         }
         return 1.0f;
+    }
+
+    Vec3 get_block_dim(Block block){
+        return block_dim[(int) block];
     }
 }
 
