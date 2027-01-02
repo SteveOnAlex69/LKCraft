@@ -17,9 +17,9 @@ namespace {
         const char *vertexShaderSource = 
             "#version 330 core\n"
             "layout (location = 0) in vec3 aPos;\n"
-            "layout (location = 1) in vec3 aUV;\n"
+            "layout (location = 1) in vec4 aUV;\n"
             "uniform mat4 transform;\n"
-            "out vec3 vUV;\n"
+            "out vec4 vUV;\n"
             "void main()\n"
             "{\n"
             "   vec4 tmp = transform * vec4(aPos, 1.0);\n"
@@ -46,7 +46,7 @@ namespace {
     unsigned int create_fragment_shader(App &app_data){
         const char *fragmentShaderSource = 
             "#version 330 core\n"
-            "in vec3 vUV;\n"
+            "in vec4 vUV;\n"
             "out vec4 FragColor;\n"
             "uniform sampler2D atlas;\n"
             "void main()\n"
@@ -55,7 +55,7 @@ namespace {
             "   vec4 fc = texture(atlas, vUV2);"
             "   if (fc.a < 0.1)"
             "       discard;"
-            "   FragColor = vec4(fc.x * vUV.z, fc.y * vUV.z, fc.z * vUV.z, fc.w);\n"
+            "   FragColor = vec4(fc.x * vUV.z, fc.y * vUV.z, fc.z * vUV.z, fc.a * vUV.a);\n"
             "}\0"
         ;
         unsigned int fragmentShader;

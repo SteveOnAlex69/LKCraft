@@ -93,6 +93,7 @@ struct World{
         int dirty_chunk = 0;
         bool accept_generate = Rngesus::randFloat(0, 1) <= lazy_factor - dirty_chunk;
 
+        
         for(std::pair<int,int> p: bruh){
             std::pair<int,int> cur_chunk = {chunk_pos.first + p.first, chunk_pos.second + p.second};
             std::pair<int,int> super_cur_chunk = get_chunk(cur_chunk.first, cur_chunk.second);
@@ -115,6 +116,7 @@ struct World{
                 ans.push_back(cur -> get(_x, _z) -> get_mesh(app_data, player));
             }
         }
+        std::reverse(ans.begin(), ans.end());
         return ans;
     }
 };

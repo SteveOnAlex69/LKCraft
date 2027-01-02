@@ -26,6 +26,8 @@ void init_player(App &app_data){
     player.fovX = sqrt((float) app_data.WIDTH / app_data.HEIGHT);
 
     for(int i = 0; i < 9; ++i) player.set_inventory_slot(i, Item(PLACEABLE, i+1));
+
+    player.set_inventory_slot(8, Item(PLACEABLE, 14));
 }
 
 void GameLogic::start_game(App &app_data){

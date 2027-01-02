@@ -28,12 +28,13 @@ Done:
 - Added: breaking block.
 - Added: placing block.
 - Added perlin noise generation.
-
 - Adding gui for block item.
+- Added transparent block, like leaf.
+- Added water, the water between .
 
 To do next:
 - Refactor the code (IP)
-- Adding gui
+- Adding gui.
 - Add player interaction, like breaking block and placing block.
 - Add normal world generation, which is a lot of things.
 - Make elaborate lighting.

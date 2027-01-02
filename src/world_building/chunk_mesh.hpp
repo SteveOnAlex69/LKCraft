@@ -62,7 +62,10 @@ struct ChunkMesh{
         std::vector<float> vertices, color;
         std::vector<unsigned int> order;
         unsigned int cnt = 0;
-        std::vector<std::array<unsigned int, 5>> faces = cunk -> get_drawable_faces();
+        std::vector<std::array<unsigned int, 5>> faces = cunk -> get_solid_drawable_faces();
+        std::vector<std::array<unsigned int, 5>> transparent_faces = cunk -> get_transparent_drawable_faces();
+        for(auto face: transparent_faces) faces.push_back(face);
+        
         auto GETBIT = [](int x, int y){return (x >> y) & 1;};
         for(auto i: faces){
             int x = i[0] + chunk_pos.first * 16, y = i[1], z = i[2] + chunk_pos.second * 16, bl = i[3];
@@ -80,6 +83,7 @@ struct ChunkMesh{
                             vertices.push_back(cur[i + t + j]);
                         for(int j = 3; j < 6; ++j) 
                             color.push_back(cur[i + t + j]);
+                        color.push_back(BlockInfo::get_alpha((Block)bl));
                     }
 
                     int mul = 1;
@@ -95,7 +99,7 @@ struct ChunkMesh{
         
         chunk_mesh = Mesh(order, app_data.shader3D, app_data.atlas);
         chunk_mesh.add_vbo(3, vertices);
-        chunk_mesh.add_vbo(3, color);
+        chunk_mesh.add_vbo(4, color);
     }
 
     Mesh get_mesh(App &app_data, Player &player){

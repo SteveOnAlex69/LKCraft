@@ -64,17 +64,27 @@ struct PerlinNoise: public WorldGenBase{
     ChunkMesh* generate_chunk(std::pair<int,int> chunk_pos) override {
         auto cur = new ChunkMesh(chunk_pos);
 
+        const int LIM_DIRT = 58, LIM_GRASS = 60;
+        const int WATER_LEVEL = 60;
+
         for(int x = 0; x < 16; ++x)
         for(int z = 0; z < 16; ++z){
             int X = x + chunk_pos.first * 16, Z = z + chunk_pos.second * 16;
             int height = 64 + get_terrain(X, Z) * 64;
             cur -> set_block(x, 0, z, BEDROCK);
-            for(int y = 1; y < height - 3; ++y)
-                cur -> set_block(x, y, z, STONE); 
-            for(int y = height - 3; y < height - 1; ++y)
-                cur -> set_block(x, y, z, DIRT);
-            for(int y = height - 1; y < height; ++y)
-                cur -> set_block(x, y, z, GRASS);
+            for(int y = 1; y < height; ++y){
+                Block cur_block = STONE;
+                if (y >= std::max(height - 1, LIM_GRASS)) 
+                    cur_block = GRASS;
+                else if (y >= std::max(height - 3, LIM_DIRT))
+                    cur_block = DIRT;
+                cur -> set_block(x, y, z, cur_block); 
+            }
+
+            for(int y = height; y <= WATER_LEVEL; ++y) {
+                cur -> set_block(x, y, z, WATER);
+            }
+            
         }
         
         return cur;
@@ -83,7 +93,7 @@ struct PerlinNoise: public WorldGenBase{
 private:
 
     float get_terrain(int x, int z){ // spits out a number
-        float X1 = (float)x / 100, Z1 = (float)z / 100;
+        float X1 = (float)x / 50, Z1 = (float)z / 50;
         
         float sum = 0;
         float len = 0;
