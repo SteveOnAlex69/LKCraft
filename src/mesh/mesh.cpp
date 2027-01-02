@@ -50,3 +50,15 @@ void raw_mesh::add_vbo(int info_sz, std::vector<float> vertices){
 
     glBindVertexArray(0);
 }
+
+raw_mesh::~raw_mesh(){
+    glDeleteVertexArrays(1, &VAO);
+    VAO = 0;
+    
+    glDeleteBuffers(1, &EBO);
+    EBO = 0;
+    for(auto &vbo: VBO){
+        glDeleteBuffers(1, &vbo);
+        vbo = 0;
+    }
+}

@@ -13,7 +13,7 @@ namespace DrawingCube{
     float get_face_lighting(int x, int y, int z, Face face){
         // simplified, should be fixed later
         // but at that point, probably add gpu shading calculation
-        const Vec3 sun{{100, 300, 100}};
+        const Vec3 sun{{-100, 300, 100}};
         const Vec3 pos = {{x + 0.5f, y + 0.5f, z + 0.5f}};
         const Vec3 diff = (sun - pos).normalize();
 

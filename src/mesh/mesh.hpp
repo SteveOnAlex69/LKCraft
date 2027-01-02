@@ -16,6 +16,15 @@ struct raw_mesh{
     raw_mesh() = default;
     raw_mesh(std::vector<unsigned int> order, unsigned int sh, unsigned int tex = 0);
     void add_vbo(int info_sz, std::vector<float> vbo);
+
+    ~raw_mesh();
+
+
+    raw_mesh(const raw_mesh&) = delete;
+    raw_mesh& operator=(const raw_mesh&) = delete;
+
+    raw_mesh(raw_mesh&&) = delete;
+    raw_mesh& operator=(raw_mesh&&) = delete;
 private:
     void init_mesh(std::vector<unsigned int> order);
 };

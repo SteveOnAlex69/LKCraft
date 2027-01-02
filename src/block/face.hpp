@@ -35,7 +35,7 @@ namespace FaceInfo{
     }
 
     // used for asset rendering
-    Vec3 sun = Vec3{{100, 300, 100}}.normalize();
+    Vec3 sun = Vec3{{-100, 300, 100}}.normalize();
     float face_color[] = {
         LKMath::remap(get_normal(NORTH).dot(sun), -1, 1, 0.3, 1.0),
         LKMath::remap(get_normal(SOUTH).dot(sun), -1, 1, 0.3, 1.0),
